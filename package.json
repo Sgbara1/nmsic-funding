@@ -2,9 +2,30 @@
   "name": "nmsic-funding",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "test": "node scripts/validate.mjs && node --check assets/app.js",
-    "start": "python3 -m http.server 8000"
+    "derive": "tsx scripts/derive.ts",
+    "check": "astro check",
+    "test": "vitest run",
+    "dev": "astro dev",
+    "build": "node scripts/validate.mjs && astro build && node scripts/check-links.mjs",
+    "preview": "astro preview --port 8000",
+    "start": "astro dev --port 8000"
+  },
+  "dependencies": {
+    "@fontsource/dm-mono": "5.3.1",
+    "@fontsource/dm-sans": "5.3.1",
+    "astro": "7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "22.20.8",
+    "playwright": "1.66.0",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
   }
 }

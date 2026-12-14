@@ -1,0 +1,13 @@
+---
+import { hasConflict } from '../lib/rules';
+interface Props { items: (string | null | undefined)[]; title?: string }
+const { items, title = 'Caveats that travel with this record' } = Astro.props;
+const list = items.filter((x): x is string => !!x);
+const conflict = list.some(hasConflict);
+---
+{list.length > 0 && (
+  <div class={`callout ${conflict ? 'conflict' : ''}`}>
+    <span class="label">{conflict ? '≠ Conflict or open question' : title}</span>
+    {list.map((c) => <p>{c}</p>)}
+  </div>
+)}

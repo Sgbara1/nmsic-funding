@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import { sources, press, stats, watermark, archive } from '../lib/data';
+import { MONEY, STATUS_LABEL, STATUS_HELP, NM_LABEL, QUALITY_LABEL, isPrivateRef, fmtDate, type LineStatus, type NmKind } from '../lib/rules';
+import { buildNmReview, buildStatusMap } from '../lib/review';
+const nm = buildNmReview();
+const statusMap = buildStatusMap();
+const kindOf = (p: { title: string; summary: string; date: string | null }) =>
+  /index/i.test(p.title) ? 'Index page' : /press release/i.test(p.summary) || (/commits|marks/i.test(p.title) && p.date) ? 'SIC venture press release' : 'SIC publication';
+const repo = 'https://github.com/Sgbara1/nmsic-funding/blob/main/';
+---
+<Base title="Sources and methodology" nav="methodology/" description="How NMSIC Funding separates five kinds of money, labels proposed versus confirmed, classifies New Mexico connections, and what is still missing.">
+  <div class="prose">
+    <p class="eyebrow">Sources and methodology</p>
+    <h1>How to read every number <span class="a">on this site.</span></h1>
+    <p class="lede">NMSIC Funding is an independent tracker. It is not an official State Investment Council or State of New Mexico site. Data as of {fmtDate(watermark.last_checked)}.</p>
+
+    <h2 id="money">Five kinds of money</h2>
+    <p>They are never added together, charted on one axis, or described with each other’s words.</p>
+    <ol>
+      <li><span class="chip m-commitment">{MONEY.commitment.short}</span> <strong>{MONEY.commitment.label}.</strong> From funds.json. {stats.fundsQuantified} of {stats.funds} quantified. Agenda proposals are excluded.</li>
+      <li><span class="chip m-round">{MONEY.round.short}</span> <strong>{MONEY.round.label}.</strong> From rounds.json. Some include debt, credit, grants or tranches. Never summed.</li>
+      <li><span class="chip m-direct">{MONEY.direct.short}</span> <strong>{MONEY.direct.label}.</strong> Not disclosed for any of the {stats.rounds} rounds. The SIC is a limited partner in funds. We do not estimate a share from fund size, commitment size or ownership.</li>
+      <li><span class="chip m-angel">{MONEY.angelCredit.short}</span> <strong>{MONEY.angelCredit.label}.</strong> Not published by the state.</li>
+      <li><span class="chip m-angel">{MONEY.angelInvestment.short}</span> <strong>{MONEY.angelInvestment.label}.</strong> Not published by the state.</li>
+    </ol>
+    <p>Blank means undisclosed or unverified, never zero.</p>
+
+    <h2 id="status">Proposed, reported, confirmed</h2>
+    <p>Meeting line items carry raw action text from the research record. We collapse it into four states with a documented rule (<a href={`${repo}src/lib/rules.ts`}>lineStatus in src/lib/rules.ts</a>) and keep the raw text beside every item.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Raw action</th><th>Shown as</th><th class="r">Items</th></tr></thead>
+      <tbody>{statusMap.map((s) => <tr><td class="mono">{s.action}</td><td><span class={`chip s-${s.status}`}>{s.label}</span></td><td class="num r">{s.count}</td></tr>)}</tbody>
+    </table></div>
+    <ul>{(['confirmed', 'reported', 'secondary', 'proposed', 'out_of_scope'] as LineStatus[]).map((s) => <li><strong>{STATUS_LABEL[s]}:</strong> {STATUS_HELP[s]}</li>)}</ul>
+
+    <h2 id="nm">New Mexico connection</h2>
+    <p>The tracker’s <code>is_new_mexico</code> flag is true for {stats.roundsIsNmFlag} rounds, but it mixes companies based in New Mexico with out-of-state companies that have a plant, project, grant or history here. So we do not use it for labels. Instead we derive one of these from the location text, by rule:</p>
+    <ul>{(['hq_base', 'operations', 'history_link', 'unclassified'] as NmKind[]).map((k) => <li><strong>{NM_LABEL[k]}</strong> ({nm.counts[k] ?? 0} rounds)</li>)}</ul>
+    <p class="sub">{nm.rule_summary}</p>
+    <div class="table-wrap stack" style="margin-top:12px"><table>
+      <caption>Review file: <a href={`${repo}data/derived/nm_connection_review.json`}>data/derived/nm_connection_review.json</a></caption>
+      <thead><tr><th>Startup</th><th>Derived</th><th>Flag</th><th>Evidence</th></tr></thead>
+      <tbody>{nm.rows.map((r) => <tr><td><strong>{r.startup}</strong><span class="meta">{r.round_date}</span></td><td data-label="Derived">{r.derived_label}{r.needs_review && <><br /><span class="chip e-missing">Needs review</span></>}</td><td class="mono" data-label="Flag">{String(r.is_new_mexico_flag)}</td><td data-label="Evidence">{r.evidence}</td></tr>)}</tbody>
+    </table></div>
+
+    <h2 id="quality">Source quality</h2>
+    <ul>
+      <li><span class="chip e-original">{QUALITY_LABEL.original}</span> Company, fund, SIC or wire release, or an official state document.</li>
+      <li><span class="chip e-secondary">{QUALITY_LABEL.secondary}</span> A news or trade report of a release.</li>
+      <li><span class="chip e-aggregator">{QUALITY_LABEL.aggregator}</span> Aggregator or database. Re-verify before strong external claims.</li>
+      <li><span class="chip e-missing">{QUALITY_LABEL.missing}</span> The only reference is a private working file. A primary public source still needs to be attached. We never invent a replacement link.</li>
+      <li><span class="chip e-conflict">Conflict noted</span> Sources disagree on an amount, name or date. The caveat names both sides and which one is counted.</li>
+    </ul>
+
+    <h2 id="sources">Sources</h2>
+    <p>{stats.sources} sources and {stats.notes} verification or gap notes.</p>
+    <div class="table-wrap stack"><table>
+      <thead><tr><th>Source</th><th>Covers</th><th>Reference</th></tr></thead>
+      <tbody>{sources.map((s) => {
+        const priv = isPrivateRef(s.url_or_reference) && !/^(SIC press release|Albuquerque Journal)/.test(s.source) && s.row_type === 'source';
+        return (
+          <tr>
+            <td><strong>{s.source}</strong>{s.row_type !== 'source' && <><br /><span class="chip e-conflict">Verification note</span></>}</td>
+            <td data-label="Covers">{priv ? 'Private working file used to assemble the tracker. Not a public citation; rows resting on it are flagged as needing a primary public source.' : s.what_it_covers}</td>
+            <td data-label="Reference">{/^https?:/.test(s.url_or_reference) && !/redacted/.test(s.url_or_reference) ? <a class="ext url" href={s.url_or_reference} rel="noopener noreferrer">{s.url_or_reference}</a> : priv ? <span class="chip e-missing">Not public</span> : <span class="blank">{s.url_or_reference}</span>}</td>
+          </tr>
+        );
+      })}</tbody>
+    </table></div>
+
+    <h3>SIC releases and publications</h3>
+    <p>Two are SIC venture press releases. The rest are SIC publications or an index page, labelled as such.</p>
+    <ul class="ledger">{press.map((p) => <li><div><a class="name ext" href={p.url} rel="noopener noreferrer">{p.title}</a><br /><span class="when">{p.date ? fmtDate(p.date) : 'Undated'} · {p.summary}</span></div><div><span class="chip e-secondary">{kindOf(p)}</span></div></li>)}</ul>
+
+    <h2 id="gaps">What is still missing</h2>
+    <ul>
+      <li>The startup rounds are a verified sample. No fund’s portfolio is fully covered, and Menlo, TCG, Greenoaks and Cure have no rows here.</li>
+      <li>{watermark.meetings.gap}</li>
+      {archive.gaps.map((g) => <li>{g}</li>)}
+      <li>{stats.funds - stats.fundsQuantified} fund commitments have no stated amount. {stats.fundsProgramNull} have no stated program.</li>
+      <li>{stats.linesNull} of {stats.lines} meeting line items state no amount.</li>
+    </ul>
+
+    <h2 id="updates">How the data is updated</h2>
+    <p>Updates are manual and reviewed today. Nothing is scraped on a schedule. The process, including how to hand newly opened archive documents to the dataset, is in <a href={`${repo}UPDATE_RUNBOOK.md`}>UPDATE_RUNBOOK.md</a>. Field definitions are in <a href={`${repo}DATA_DICTIONARY.md`}>DATA_DICTIONARY.md</a>. A failed validation stops the build.</p>
+  </div>
+</Base>

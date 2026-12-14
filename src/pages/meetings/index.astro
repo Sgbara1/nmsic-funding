@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+import { meetingViews, lineViews, stats, archive, docInventory, watermark } from '../../lib/data';
+import { usd, fmtDate, slugify, STATUS_LABEL, STATUS_HELP, type LineStatus } from '../../lib/rules';
+const base = import.meta.env.BASE_URL;
+const statuses: LineStatus[] = ['confirmed', 'reported', 'secondary', 'proposed', 'out_of_scope'];
+const bodies = [...new Set(meetingViews.map((m) => m.body))];
+const years = [...new Set(lineViews.map((l) => l.date.slice(0, 4)))].sort().reverse();
+const norm = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const lines = [...lineViews].sort((a, b) => b.date.localeCompare(a.date) || a.fund.localeCompare(b.fund));
+const verified = Object.entries(watermark.meetings.verified_counts).sort((a, b) => a[0].localeCompare(b[0]));
+const toVerifiedKey = (k: string) => {
+  const y = k.slice(-4);
+  if (k.startsWith('Council Investment Committee')) return `CIC ${y}`;
+  if (k.includes('Meeting Materials')) return `Packets ${y}`;
+  if (k.includes('Minutes')) return `Minutes ${y}`;
+  return `SIC Agendas ${y}`;
+};
+const inventoried = new Set(Object.keys(docInventory.folder_counts).map(toVerifiedKey));
+const tree = archive.folder_tree as Record<string, unknown>;
+---
+<Base title="Meetings" nav="meetings/" description={`${stats.meetings} SIC meeting entries and ${stats.lines} commitment line items, each marked minutes confirmed, reported, proposed or outside VC scope.`}>
+  <p class="eyebrow">SIC meetings and line items</p>
+  <h1>What was proposed, <span class="a">and what was confirmed.</span></h1>
+  <p class="lede">{stats.meetings} meeting entries ({stats.meetingsRelevant} relevant to venture commitments) and {stats.lines} line items pulled from agendas, minutes, releases and reports. An agenda vote is a proposal until minutes or another primary source confirm it.</p>
+
+  <div class="status-cards">
+    {statuses.map((s) => (
+      <div class="card">
+        <span class={`chip s-${s}`}>{STATUS_LABEL[s]}</span>
+        <b class="num" style="display:block;font:700 34px/1.1 var(--sans);color:var(--slate);margin:10px 0 4px">{stats.lineStatusCounts[s] ?? 0}</b>
+        <p class="sub" style="margin:0;font-size:14px">{STATUS_HELP[s]}</p>
+      </div>
+    ))}
+  </div>
+
+  <section data-filter-root data-noun="line items" aria-labelledby="lines-h">
+    <h2 id="lines-h">Commitment line items</h2>
+    <p class="sub">Amounts are what each record states, with its status. They are not added together here: one commitment can appear on an agenda, in minutes and in a release. {stats.linesNull} items state no amount.</p>
+    <form class="filters" aria-label="Filter line items" style="margin-top:14px">
+      <label class="wide">Search<input type="search" data-filter="q" placeholder="Fund, action, reconciliation note" /></label>
+      <label>Status<select data-filter="status" data-label="Status"><option value="">Any status</option>{statuses.map((s) => <option value={s}>{STATUS_LABEL[s]}</option>)}</select></label>
+      <label>Year<select data-filter="year" data-label="Year"><option value="">All years</option>{years.map((y) => <option>{y}</option>)}</select></label>
+      <label class="check"><input type="checkbox" data-filter="noamount" data-label="No amount stated" />No amount stated</label>
+    </form>
+    <div class="result-bar"><span class="count" data-count aria-live="polite">{lines.length} line items</span><span data-chips></span></div>
+    <div class="table-wrap stack">
+      <table data-filter-table>
+        <caption>Source: data/commitments_from_meetings.json. Raw action text kept beside the status.</caption>
+        <thead><tr>
+          <th scope="col" data-type="num"><button class="sort" type="button">Date</button></th>
+          <th scope="col"><button class="sort" type="button">Fund or item</button></th>
+          <th scope="col" class="r" data-type="num"><button class="sort" type="button">Amount stated</button></th>
+          <th scope="col">Status</th>
+          <th scope="col">Record</th>
+        </tr></thead>
+        <tbody>
+          {lines.map((l) => (
+            <tr data-search={norm([l.fund, l.action, l.body, l.meeting_type, l.reconciliation].filter(Boolean).join(' '))} data-status={l.status} data-year={l.date.slice(0, 4)} data-noamount={l.amount_usd == null ? '1' : '0'}>
+              <td class="num" data-sort={l.date}>{fmtDate(l.date)}</td>
+              <td data-label="Fund or item"><strong>{l.fund}</strong><span class="meta">{l.body} · {l.meeting_type.replace(/_/g, ' ')}</span>{l.reconciliation && <span class="meta">Reconciliation: {l.reconciliation}</span>}</td>
+              <td class="num r" data-label="Amount stated" data-sort={l.amount_usd ?? ''}>{l.amount_usd != null ? usd(l.amount_usd) : <span class="blank">Not stated</span>}</td>
+              <td data-label="Status"><span class={`chip s-${l.status}`}>{STATUS_LABEL[l.status]}</span><span class="meta mono">{l.action}</span></td>
+              <td data-label="Record"><a href={`${base}meetings/${l.meetingSlug}/`}>Meeting entry</a>{l.source_url && <><br /><a class="ext" href={l.source_url} rel="noopener noreferrer">Document</a></>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="empty" data-empty>No line items match these filters.</p>
+  </section>
+
+  <section aria-labelledby="archive-h">
+    <p class="eyebrow">SIC meeting archive coverage</p>
+    <h2 id="archive-h">{archive.folders_total_incl_root} folders in the archive. <span class="a">{stats.docFolders} listed title by title.</span></h2>
+    <p class="sub">Counts from a live-browser inventory on {fmtDate(watermark.last_checked)}. Highlighted folders are the 2024–2026 SIC and Council Investment Committee folders whose {stats.docs} titles are recorded exactly. Listing a title is not the same as extracting the document.</p>
+    <div class="archive" style="margin-top:16px" role="list">
+      {verified.map(([k, v]) => (
+        <div class={`folder ${inventoried.has(k) ? 'inv' : ''}`} role="listitem">
+          <div class="k">{k}</div>
+          <div class="v num">{v} <small>{inventoried.has(k) ? 'titles listed' : 'docs counted'}</small></div>
+        </div>
+      ))}
+    </div>
+    <details class="data-table"><summary>Full archive folder tree, as inventoried</summary>
+      <dl class="facts" style="margin-top:10px">{Object.entries(tree).map(([k, v]) => <><dt>{k}</dt><dd>{typeof v === 'string' ? v : Array.isArray(v) ? v.join(', ') : Object.entries(v as Record<string, string>).map(([a, b]) => `${a}: ${b}`).join('; ')}</dd></>)}</dl>
+    </details>
+    <div class="callout missing"><span class="label">? Still missing</span>{archive.gaps.map((g) => <p>{g}</p>)}</div>
+  </section>
+
+  <section aria-labelledby="docs-h">
+    <h2 id="docs-h">2024–2026 document titles</h2>
+    <p class="sub">{stats.docs} titles exactly as listed, in folder order. PDF links appear only for files actually opened; the archive hides the rest until a file is opened in a browser.</p>
+    {Object.entries(docInventory.folder_counts).map(([folder, n]) => {
+      const docs = docInventory.documents.filter((d) => `${d.body} ${d.folder_type} ${d.year}`.replace('Council Investment Committee Agendas', 'Council Investment Committee Meeting Agendas') === folder || `${d.body} ${d.folder_type} ${d.year}` === folder);
+      return (
+        <details class="data-table">
+          <summary>{folder} ({n})</summary>
+          <ol style="font-size:14px">{docs.map((d) => <li>{d.pdf_url ? <a class="ext" href={d.pdf_url} rel="noopener noreferrer">{d.title}</a> : d.title}</li>)}</ol>
+        </details>
+      );
+    })}
+  </section>
+
+  <section data-filter-root data-noun="entries" aria-labelledby="entries-h">
+    <h2 id="entries-h">Meeting entries</h2>
+    <p class="sub">An entry is a meeting or a referenced meeting in the research record. Entries are not the same as meetings held, and some dates are month only.</p>
+    <form class="filters" aria-label="Filter meeting entries" style="margin-top:14px">
+      <label class="wide">Search<input type="search" data-filter="q" placeholder="Title, extract, fund" /></label>
+      <label>Body<select data-filter="body" data-label="Body"><option value="">All bodies</option>{bodies.map((b) => <option value={slugify(b)}>{b}</option>)}</select></label>
+      <label class="check"><input type="checkbox" data-filter="relevant" data-label="Relevant only" />Relevant to venture only</label>
+    </form>
+    <div class="result-bar"><span class="count" data-count aria-live="polite">{meetingViews.length} entries</span><span data-chips></span></div>
+    <div class="table-wrap stack">
+      <table data-filter-table>
+        <thead><tr><th scope="col" data-type="num"><button class="sort" type="button">Date</button></th><th scope="col">Entry</th><th scope="col" class="r" data-type="num"><button class="sort" type="button">Line items</button></th></tr></thead>
+        <tbody>
+          {meetingViews.map((m) => (
+            <tr data-search={norm([m.title, m.body, m.type, m.relevant_extracts, ...m.lines.map((l) => l.fund)].filter(Boolean).join(' '))} data-body={slugify(m.body)} data-relevant={m.relevant ? '1' : '0'}>
+              <td class="num" data-sort={m.date}>{fmtDate(m.date)}</td>
+              <td data-label="Entry"><a class="name" href={`${base}meetings/${m.slug}/`}>{m.title}</a><span class="meta">{m.body} · {m.type.replace(/_/g, ' ')}{m.relevant ? '' : ' · not venture-relevant'}</span></td>
+              <td class="num r" data-label="Line items" data-sort={m.lines.length}>{m.lines.length}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="empty" data-empty>No meeting entries match.</p>
+  </section>
+</Base>

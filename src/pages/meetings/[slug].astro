@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cite from '../../components/Cite.astro';
+import { meetingViews, asOf, type MeetingView } from '../../lib/data';
+import { usd, fmtDate, STATUS_LABEL, STATUS_HELP } from '../../lib/rules';
+
+export function getStaticPaths() {
+  return meetingViews.map((m) => ({ params: { slug: m.slug }, props: { m } }));
+}
+const { m } = Astro.props as { m: MeetingView };
+const base = import.meta.env.BASE_URL;
+const evidence = /minutes/.test(m.type) ? 'Minutes' : /agenda/.test(m.type) ? 'Agenda' : /secondary/.test(m.type) ? 'Secondary report' : /calendar/.test(m.type) ? 'Calendar listing' : /referenced/.test(m.type) ? 'Referenced in another record' : 'Commitment record';
+const cite = `${m.body}, ${m.title}, ${m.date}. ${m.url ?? 'No document link recorded'}. NMSIC Funding, independent tracker, data as of ${asOf}.`;
+---
+<Base title={m.title} nav="meetings/" description={`${m.body}, ${fmtDate(m.date)}: ${m.title}. Line items with proposed versus confirmed status.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={`${base}meetings/`}>Meetings</a> / {fmtDate(m.date)}</nav>
+  <p class="eyebrow">{m.body} · {evidence}</p>
+  <h1 style="max-width:28ch">{m.title}</h1>
+  <p class="lede">{fmtDate(m.date)}{m.relevant ? '' : '. Not relevant to venture commitments; kept for completeness.'}</p>
+  <section>
+    <dl class="facts">
+      <dt>Body</dt><dd>{m.body}</dd>
+      <dt>Entry type</dt><dd class="mono">{m.type}</dd>
+      <dt>Document</dt><dd>{m.url ? <a class="ext" href={m.url} rel="noopener noreferrer">Open the record</a> : <span class="blank">No document link recorded</span>}{m.url && <span class="url"><br />{m.url}</span>}</dd>
+      {m.materials_urls.filter((u) => u !== m.url).length > 0 && <><dt>Other materials</dt><dd>{m.materials_urls.filter((u) => u !== m.url).map((u) => <><a class="ext url" href={u} rel="noopener noreferrer">{u}</a><br /></>)}</dd></>}
+      <dt>What it says</dt><dd>{m.relevant_extracts ?? <span class="blank">No extract recorded</span>}</dd>
+      <dt>Record key</dt><dd class="url">{m.dedupe_key}</dd>
+    </dl>
+  </section>
+  <section aria-labelledby="li-h">
+    <h2 id="li-h">Line items from this entry</h2>
+    {m.lines.length === 0 ? <p class="sub">No commitment line items recorded for this entry.</p> : (
+      <div class="table-wrap stack" style="margin-top:14px">
+        <table>
+          <thead><tr><th scope="col">Fund or item</th><th scope="col" class="r">Amount stated</th><th scope="col">Status</th></tr></thead>
+          <tbody>{m.lines.map((l) => (
+            <tr>
+              <td><strong>{l.fund}</strong>{l.reconciliation && <span class="meta">Reconciliation: {l.reconciliation}</span>}{l.source_url && <span class="meta"><a class="ext" href={l.source_url} rel="noopener noreferrer">Source document</a></span>}</td>
+              <td class="num r" data-label="Amount stated">{l.amount_usd != null ? usd(l.amount_usd) : <span class="blank">Not stated</span>}</td>
+              <td data-label="Status"><span class={`chip s-${l.status}`}>{STATUS_LABEL[l.status]}</span><span class="meta">{STATUS_HELP[l.status]}</span><span class="meta mono">{l.action}</span></td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+    )}
+    <Cite text={cite} />
+  </section>
+</Base>

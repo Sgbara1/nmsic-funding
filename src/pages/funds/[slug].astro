@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chips from '../../components/Chips.astro';
+import Caveats from '../../components/Caveats.astro';
+import SourceLink from '../../components/SourceLink.astro';
+import Cite from '../../components/Cite.astro';
+import { fundViews, roundBySlug, lineViews, asOf, type FundView } from '../../lib/data';
+import { usd, fmtDate, MONEY, DIRECT_SIC_TEXT, STATUS_LABEL, isPrivateRef } from '../../lib/rules';
+
+export function getStaticPaths() {
+  return fundViews.map((f) => ({ params: { slug: f.slug }, props: { f } }));
+}
+const { f } = Astro.props as { f: FundView };
+const base = import.meta.env.BASE_URL;
+const rounds = f.roundSlugs.map((s) => roundBySlug.get(s)!);
+// Text match on the firm's distinctive first word. Labelled as a text match, not a link of record.
+const key = f.firm.split(/[\s.(]/)[0].toLowerCase();
+const related = key.length >= 3 ? lineViews.filter((l) => l.fund.toLowerCase().includes(key)) : [];
+const cite = `${f.fund} (${f.firm}). SIC commitment: ${f.sic_commitment_usd != null ? usd(f.sic_commitment_usd) : 'amount not stated'}, ${f.commitment_date ?? 'date not recorded'}. Source: ${isPrivateRef(f.source_url) ? 'primary public source still needed' : f.source_url}. NMSIC Funding, independent tracker, data as of ${asOf}.`;
+---
+<Base title={f.fund} nav="funds/" description={`${f.fund}: SIC commitment ${f.sic_commitment_usd != null ? usd(f.sic_commitment_usd) : 'not stated'}, ${f.commitment_date ?? ''}. Source, caveats and verified rounds.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={`${base}funds/`}>Funds</a> / {f.firm}</nav>
+  <div class="detail-head">
+    <div>
+      <p class="eyebrow">{MONEY.commitment.label}</p>
+      <h1>{f.fund}</h1>
+      <p class="lede">{f.firm}{f.domain_focus ? `: ${f.domain_focus}` : ''}.</p>
+      <div class="chips" style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap"><Chips quality={f.quality} conflict={f.conflict} blank={f.sic_commitment_usd == null} /></div>
+    </div>
+    <div>
+      <div class="money-card m-commitment">
+        <span class="chip m-commitment">SIC → fund</span>
+        <b class="big num">{f.sic_commitment_usd != null ? usd(f.sic_commitment_usd) : 'Not stated'}</b>
+        <p>{f.sic_commitment_usd != null ? `Committed to the fund, ${f.commitment_date ?? 'date not recorded'}. Counted in the quantified total.` : 'No amount is stated in the sources. Excluded from the total, not counted as zero.'}</p>
+      </div>
+      <div class="money-card m-direct">
+        <span class="chip m-direct">SIC → any startup</span>
+        <b class="big">{DIRECT_SIC_TEXT}</b>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <dl class="facts">
+      <dt>Firm</dt><dd>{f.firm}</dd>
+      <dt>Commitment date</dt><dd class="num">{f.commitment_date ?? 'Not recorded'}</dd>
+      <dt>Program</dt><dd>{f.program ?? <span class="blank">Not stated in the source. We do not infer it.</span>}{f.program_note && <span class="meta"> {f.program_note}</span>}</dd>
+      <dt>Focus</dt><dd>{f.domain_focus ?? <span class="blank">Not recorded</span>}</dd>
+      <dt>Stage</dt><dd>{f.stage ?? <span class="blank">Not recorded</span>}</dd>
+      <dt>HQ label</dt><dd>{f.hq_nm_or_national ?? 'Not recorded'} <span class="blank">(as recorded in the tracker)</span></dd>
+      <dt>Source</dt><dd><SourceLink url={f.source_url} label={f.source_url ? new URL(f.source_url, 'https://x').hostname.replace(/^www\./, '') : 'Source'} />{!isPrivateRef(f.source_url) && <span class="url"><br />{f.source_url}</span>}</dd>
+      <dt>Record key</dt><dd class="url">{f.dedupe_key}</dd>
+    </dl>
+    <Caveats items={[f.caveats]} />
+    <Cite text={cite} />
+  </section>
+
+  <section aria-labelledby="rounds-h">
+    <p class="eyebrow">{MONEY.round.label}</p>
+    <h2 id="rounds-h">Verified rounds naming {f.firm}</h2>
+    <div class="callout sample"><span class="label">◔ Verified sample</span><p>These rows name the firm as an investor. They are a sample, not this fund’s portfolio, and the specific fund vintage is usually not public. Round totals count all investors. {rounds.length === 0 && `No verified round in this dataset names ${f.firm}. That means no row here, not no investments.`}</p></div>
+    {rounds.length > 0 && (
+      <ul class="ledger">
+        {rounds.map((r) => (
+          <li>
+            <div><a class="name" href={`${base}startups/${r.slug}/`}>{r.startup}</a><br /><span class="when">{fmtDate(r.round_date)} · {r.round_type}</span>
+              {r.firms.filter((x) => x.firm === f.firm && x.qualifier).map((x) => <p class="blank" style="margin:4px 0 0">Attribution note: {x.qualifier}</p>)}
+            </div>
+            <div class="amt">{r.round_amount_usd != null ? usd(r.round_amount_usd) : <span class="blank">Undisclosed</span>}<br /><span class="chip m-round">all investors</span></div>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  {related.length > 0 && (
+    <section aria-labelledby="lines-h">
+      <p class="eyebrow">Meeting line items</p>
+      <h2 id="lines-h">Meeting records that mention “{key}”</h2>
+      <p class="sub">A text match on the firm name, shown for context. Statuses are kept as recorded; proposals are not commitments.</p>
+      <ul class="ledger" style="margin-top:14px">
+        {related.map((l) => (
+          <li>
+            <div><a class="name" href={`${base}meetings/${l.meetingSlug}/`}>{l.fund}</a><br /><span class="when">{fmtDate(l.date)} · {l.body} · <span class="mono">{l.action}</span></span></div>
+            <div class="amt">{l.amount_usd != null ? usd(l.amount_usd) : <span class="blank">No amount</span>}<br /><span class={`chip s-${l.status}`}>{STATUS_LABEL[l.status]}</span></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>

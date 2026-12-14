@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chips from '../../components/Chips.astro';
+import Caveats from '../../components/Caveats.astro';
+import SourceLink from '../../components/SourceLink.astro';
+import Cite from '../../components/Cite.astro';
+import { roundViews, fundViews, angelViews, asOf, type RoundView } from '../../lib/data';
+import { usd, fmtDate, MONEY, DIRECT_SIC_TEXT, NM_LABEL, QUALITY_LABEL, isPrivateRef } from '../../lib/rules';
+
+export function getStaticPaths() {
+  return roundViews.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+const { r } = Astro.props as { r: RoundView };
+const base = import.meta.env.BASE_URL;
+const fundsFor = (firm: string) => fundViews.filter((f) => f.firm === firm);
+const angelRow = angelViews.find((a) => a.roundSlug === r.slug);
+const others = roundViews.filter((x) => x.startup === r.startup && x.slug !== r.slug);
+const cite = `${r.startup}, ${r.round_type ?? 'round'}, ${r.round_date ?? 'date not recorded'}. Round total from all investors: ${r.round_amount_usd != null ? usd(r.round_amount_usd) : 'undisclosed'}. Direct SIC amount: not disclosed. Source: ${isPrivateRef(r.press_release_url) ? 'primary public source still needed' : r.press_release_url}. NMSIC Funding, independent tracker, data as of ${asOf}.`;
+---
+<Base title={`${r.startup} round`} nav="startups/" description={`${r.startup} ${r.round_type ?? ''} ${fmtDate(r.round_date)}: round total from all investors, SIC-backed firms named, New Mexico connection and caveats.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={`${base}startups/`}>Startups</a> / {r.startup}</nav>
+  <div class="detail-head">
+    <div>
+      <p class="eyebrow">Verified round · {r.origin === 'nov6_tracker' ? 'Nov 6 tracker' : 'Dec 14 press expansion'}</p>
+      <h1>{r.startup}</h1>
+      <p class="lede">{r.round_type ?? 'Round type not recorded'}, {fmtDate(r.round_date)}.</p>
+      <div class="chips" style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap"><Chips quality={r.quality} conflict={r.conflict} nm={r.nm.kind} sample /></div>
+    </div>
+    <div>
+      <div class="money-card m-round">
+        <span class="chip m-round">{MONEY.round.label}</span>
+        <b class="big num">{r.round_amount_usd != null ? usd(r.round_amount_usd) : 'Undisclosed'}</b>
+        <p>{r.round_amount_raw && r.round_amount_usd == null ? `Reported as “${r.round_amount_raw}”. No exact figure, so no number is shown. ` : ''}Everything every investor put in. Not SIC money.</p>
+      </div>
+      <div class="money-card m-direct">
+        <span class="chip m-direct">{MONEY.direct.label}</span>
+        <b class="big">{DIRECT_SIC_TEXT}</b>
+        {r.sic_direct_note && <p style="margin-top:8px">{r.sic_direct_note}</p>}
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <dl class="facts">
+      <dt>SIC-backed firms named</dt>
+      <dd>{r.firms.length ? (
+        <ul style="margin:0;padding-left:18px">{r.firms.map((f) => {
+          const fs = fundsFor(f.firm);
+          return <li>{fs.length ? <a href={`${base}funds/${fs[0].slug}/`}>{f.firm}</a> : f.firm}{fs.length > 1 && <span class="blank"> ({fs.length} SIC commitments to this firm; vintage not stated)</span>}{f.qualifier && <span class="blank"><br />Qualifier: {f.qualifier}</span>}</li>;
+        })}</ul>
+      ) : <span class="blank">No SIC-backed firm confirmed for this round.</span>}</dd>
+      <dt>Lead investors</dt><dd>{r.lead_investors.length ? r.lead_investors.join(', ') : <span class="blank">Not recorded</span>}</dd>
+      <dt>Other investors</dt><dd>{r.other_investors.length ? r.other_investors.join(', ') : <span class="blank">{r.other_investors_note ?? 'Not recorded'}</span>}</dd>
+      {r.investor_attribution_raw && <><dt>Attribution as recorded</dt><dd>{r.investor_attribution_raw}</dd></>}
+      <dt>NM connection</dt><dd><strong>{NM_LABEL[r.nm.kind]}</strong><br /><span class="blank">Rule: {r.nm.rule}. Evidence: {r.nm.evidence}. Tracker flag is_new_mexico: {String(r.is_new_mexico)}.</span></dd>
+      <dt>Location as sourced</dt><dd>{r.hq ?? r.hq_nm_presence ?? <span class="blank">Not recorded</span>}{r.nm_presence && <><br /><span class="blank">NM presence: {r.nm_presence}</span></>}</dd>
+      <dt>Sector</dt><dd>{r.sector ?? <span class="blank">{r.sector_note ?? 'Not recorded'}</span>}</dd>
+      <dt>Source</dt><dd><SourceLink url={r.press_release_url} label={r.press_release_url ? new URL(r.press_release_url).hostname.replace(/^www\./, '') : ''} /> <span class={`chip e-${r.quality}`}>{QUALITY_LABEL[r.quality]}</span><br /><span class="blank">{r.source_type}{r.source_date ? `, ${r.source_date}` : ''}</span>{r.press_release_url && <span class="url"><br />{r.press_release_url}</span>}</dd>
+      <dt>Record key</dt><dd class="url">{r.dedupe_key}</dd>
+    </dl>
+    {r.nonEquity && <div class="callout"><span class="label">Read before quoting the total</span><p>By its own description this total may include debt, credit, grants, tranches or a reported floor: “{[r.round_type, r.round_amount_raw].filter(Boolean).join(' · ')}”. It is the round headline, not equity alone and not SIC money.</p></div>}
+    <Caveats items={r.allCaveats} />
+    {r.quality === 'aggregator' && <div class="callout"><span class="label">↻ Aggregator source</span><p>This row comes from an aggregator or database. Re-verify against an original company, fund or wire release before relying on it externally.</p></div>}
+    {angelRow && <div class="callout"><span class="label">Also on the Angel tax credit list</span><p>{angelRow.qualified_business_name_as_published} appears on the state’s official list ({angelRow.year_approved}). {angelRow.sic_overlap_note} <a href={`${base}angel/`}>See the Angel list</a>.</p></div>}
+    {others.length > 0 && <p>Other rounds for {r.startup}: {others.map((o, i) => <>{i > 0 && ', '}<a href={`${base}startups/${o.slug}/`}>{fmtDate(o.round_date)}</a></>)}</p>}
+    <Cite text={cite} />
+  </section>
+</Base>

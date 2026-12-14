@@ -1,0 +1,35 @@
+---
+// Quantified SIC commitments to funds by year. Text table equivalent follows the chart.
+import { stats } from '../lib/data';
+import { usd, usdCompact } from '../lib/rules';
+const data = stats.fundsByYear;
+const W = 900, H = 290, padL = 8, padB = 46, padT = 34;
+const max = Math.max(...data.map((d) => d.usd));
+const bw = (W - padL * 2) / data.length;
+const y = (v: number) => H - padB - (v / max) * (H - padB - padT);
+---
+<figure class="chart" aria-labelledby="yc-cap">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="yc-title yc-desc">
+    <title id="yc-title">Quantified SIC commitments to venture funds by year</title>
+    <desc id="yc-desc">{data.map((d) => `${d.year}: ${usd(d.usd)} across ${d.quantified} quantified of ${d.count} commitments`).join('; ')}</desc>
+    <line x1={padL} x2={W - padL} y1={H - padB} y2={H - padB} stroke="#B1C0D6" />
+    {data.map((d, i) => {
+      const x = padL + i * bw + bw * 0.18;
+      const w = bw * 0.64;
+      return (
+        <g>
+          <rect class="bar" x={x} y={y(d.usd)} width={w} height={H - padB - y(d.usd)} rx="4" />
+          <text class="val" x={x + w / 2} y={y(d.usd) - 9} text-anchor="middle">{usdCompact(d.usd)}</text>
+          <text x={x + w / 2} y={H - padB + 20} text-anchor="middle">{d.year}</text>
+          <text x={x + w / 2} y={H - padB + 37} text-anchor="middle" font-size="11">{d.count === d.quantified ? `${d.count} funds` : `${d.count} funds, ${d.count - d.quantified} blank`}</text>
+        </g>
+      );
+    })}
+  </svg>
+  <figcaption id="yc-cap">SIC commitments to funds only, {stats.fundsQuantified} of {stats.funds} quantified. Blank amounts ({stats.fundsBlank.join('; ')}) are excluded, not zero. Agenda proposals are never included. Source: data/funds.json.</figcaption>
+  <details class="data-table"><summary>Show as table</summary>
+    <table><thead><tr><th>Year</th><th class="r">Commitments</th><th class="r">Quantified</th><th class="r">Quantified SIC commitments</th></tr></thead>
+    <tbody>{data.map((d) => <tr><td class="num">{d.year}</td><td class="num r">{d.count}</td><td class="num r">{d.quantified}</td><td class="num r">{usd(d.usd)}</td></tr>)}
+    <tr><td><b>Total</b></td><td class="num r">{stats.funds}</td><td class="num r">{stats.fundsQuantified}</td><td class="num r"><b>{usd(stats.fundsTotalUsd)}</b></td></tr></tbody></table>
+  </details>
+</figure>

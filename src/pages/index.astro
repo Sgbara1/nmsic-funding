@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import YearChart from '../components/YearChart.astro';
+import Meter from '../components/Meter.astro';
+import Chips from '../components/Chips.astro';
+import { stats, asOf, meetingViews, roundViews, lineViews, docInventory, watermark } from '../lib/data';
+import { usd, usdCompact, fmtDate, DIRECT_SIC_TEXT, MONEY, STATUS_LABEL } from '../lib/rules';
+const base = import.meta.env.BASE_URL;
+
+const recentLines = lineViews
+  .filter((l) => l.date >= '2026-05')
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 8);
+const recentRounds = roundViews.slice(0, 6);
+const peak = [...stats.fundsByYear].sort((a, b) => b.usd - a.usd)[0];
+const prior3 = stats.fundsByYear.filter((y) => y.year >= peak.year - 3 && y.year < peak.year).reduce((a, y) => a + y.count, 0);
+const minutes2026 = docInventory.folder_counts['State Investment Council Minutes 2026'];
+---
+<Base title="NMSIC Funding" nav="">
+  <section class="hero">
+    <p class="eyebrow">Independent public-data tracker · New Mexico</p>
+    <h1>Where New Mexico’s investment council <span class="a">puts venture money.</span></h1>
+    <p class="lede">The State Investment Council commits money to venture funds. Those funds back startups. This site tracks the commitments, a verified sample of the startup rounds, and what SIC meetings proposed versus confirmed, with a source on every number.</p>
+    <span class="asof">Data as of {fmtDate(asOf)}</span>
+
+    <div class="lanes" aria-label="Headline numbers, each a different kind of money">
+      <div class="lane lead commitment">
+        <span class="tag">{MONEY.commitment.label}</span>
+        <b class="big num">{usdCompact(stats.fundsTotalUsd)}</b>
+        <p>{usd(stats.fundsTotalUsd)} committed to {stats.fundsQuantified} of {stats.funds} venture funds, {stats.fundsByYear[0].year}–{stats.fundsByYear.at(-1)!.year}.</p>
+        <p class="fine">{stats.funds - stats.fundsQuantified} amounts not stated, excluded. Proposals excluded. <a href={`${base}funds/`}>See the funds</a></p>
+      </div>
+      <div class="lane round">
+        <span class="tag">{MONEY.round.label}</span>
+        <b class="big num">{stats.rounds}</b>
+        <p>verified startup rounds at companies those funds back. A sample, not a census: no fund is fully covered.</p>
+        <p class="fine">Round totals count every investor. They are not SIC money and are never summed here. <a href={`${base}startups/`}>See the rounds</a></p>
+      </div>
+      <div class="lane direct">
+        <span class="tag">{MONEY.direct.label}</span>
+        <b class="big num">{stats.roundsDirectDisclosed} of {stats.rounds}</b>
+        <p>rounds disclose it. {DIRECT_SIC_TEXT}</p>
+        <p class="fine">The SIC invests in funds, which invest in startups. We do not estimate its share from any proxy.</p>
+      </div>
+      <div class="lane angel">
+        <span class="tag">Angel Investment Tax Credit list</span>
+        <b class="big num">{stats.angelBusinesses}</b>
+        <p>businesses, {stats.angelRows} rows, on the state’s official qualified list ({watermark.angel_tax_credit.as_of.split(' (')[0]}).</p>
+        <p class="fine">A separate state program. No credit or investment amounts are published. <a href={`${base}angel/`}>See the list</a></p>
+      </div>
+    </div>
+
+    <form class="hero-search" role="search" action={`${base}search/`} method="get">
+      <label for="hero-q">Search funds, firms, startups, investors, meetings and Angel businesses</label>
+      <div class="row"><input id="hero-q" name="q" type="search" placeholder="Try Antler, Breezy Med, Greenoaks, Eden" autocomplete="off" /><button class="btn" type="submit">Search</button></div>
+      <p class="try">Try:
+        <a href={`${base}search/?q=Breezy+Med`}>Breezy Med</a>
+        <a href={`${base}search/?q=Cure+Ventures`}>Cure Ventures</a>
+        <a href={`${base}search/?q=Greenoaks`}>Greenoaks</a>
+        <a href={`${base}search/?q=Eden+Radioisotopes`}>Eden Radioisotopes</a>
+      </p>
+    </form>
+  </section>
+
+  <section aria-labelledby="by-year">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">SIC commitments to funds</p>
+        <h2 id="by-year">{peak.year} was the biggest year <span class="a">on record here.</span></h2>
+        <p class="sub">{peak.count} commitments worth {usdCompact(peak.usd)} in {peak.year}, {peak.count > prior3 ? 'more commitments than' : peak.count === prior3 ? 'as many commitments as' : 'compared with'} the three years before it combined ({prior3}). Only funds.json is counted: meeting proposals and press-release figures that differ are shown as conflicts, not added.</p>
+      </div>
+      <a class="btn ghost" href={`${base}funds/`}>All {stats.funds} funds</a>
+    </div>
+    <YearChart />
+  </section>
+
+  <section aria-labelledby="coverage">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">What is covered, what is missing</p>
+        <h2 id="coverage">Read the gaps before the totals.</h2>
+      </div>
+      <a class="btn ghost" href={`${base}methodology/`}>Method and sources</a>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Startup rounds</h3>
+        <Meter label="Rounds with a numeric all-investor total" value={`${stats.roundsNumeric} / ${stats.rounds}`} pct={(stats.roundsNumeric / stats.rounds) * 100} note="Some totals include debt, credit, grants or tranches. Read each row’s caveat." />
+        <Meter label="Rounds disclosing direct SIC money" value={`${stats.roundsDirectDisclosed} / ${stats.rounds}`} pct={0} note="Not disclosed for any round. SIC is a limited partner in the fund." />
+        <Meter label="Rounds with sector recorded" value={`${stats.roundsWithSector} / ${stats.rounds}`} pct={(stats.roundsWithSector / stats.rounds) * 100} note="Too sparse for a sector chart, so there isn’t one." />
+        <Meter label="Share of all portfolio rounds covered" value="Unknown" pct={null} note="The full portfolio of SIC-backed funds is not public. This is a sample." />
+      </div>
+      <div class="card">
+        <h3>Meeting records</h3>
+        <Meter label="2024–2026 archive titles inventoried" value={`${stats.docs} titles · ${stats.docFolders} folders`} pct={(stats.docFolders / stats.archiveFolders) * 100} note={`${stats.docFolders} of ${stats.archiveFolders} archive folders listed title by title. Older, Audit and Governance folders not yet.`} />
+        <Meter label="2026 SIC minutes posted" value={`${minutes2026} sets, through May 26`} pct={(5 / 11) * 100} note="No June–November 2026 minutes in the archive as of Dec 14, 2026." />
+        <Meter label="Meeting line items with an amount" value={`${stats.lines - stats.linesNull} / ${stats.lines}`} pct={((stats.lines - stats.linesNull) / stats.lines) * 100} note={`${stats.lineStatusCounts.proposed ?? 0} are agenda proposals, ${stats.lineStatusCounts.confirmed ?? 0} are minutes confirmed.`} />
+        <Meter label="Every meeting document extracted" value="No" pct={null} note="Never read this site as all meeting notes. Most PDF links are hidden until opened in a live browser." />
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="latest">
+    <div class="grid-2">
+      <div>
+        <p class="eyebrow">Latest meeting line items</p>
+        <h2 id="latest">Proposed is not approved.</h2>
+        <p class="sub">Recent items with their status. Proposals stay out of every total until minutes or another primary source confirm them.</p>
+        <ul class="ledger" style="margin-top:16px">
+          {recentLines.map((l) => (
+            <li>
+              <div>
+                <a class="name" href={`${base}meetings/${l.meetingSlug}/`}>{l.fund}</a><br />
+                <span class="when">{fmtDate(l.date)} · {l.body}</span>
+              </div>
+              <div class="amt">{l.amount_usd != null ? usd(l.amount_usd) : <span class="blank">No amount</span>}<br /><span class={`chip s-${l.status}`}>{STATUS_LABEL[l.status]}</span></div>
+            </li>
+          ))}
+        </ul>
+        <p><a href={`${base}meetings/`}>All {stats.lines} line items and {stats.meetings} meeting entries</a></p>
+      </div>
+      <div>
+        <p class="eyebrow">Latest verified rounds</p>
+        <h2>Round totals, all investors.</h2>
+        <p class="sub">Most recent rows in the sample. The firm named is SIC backed; the specific fund vintage is usually not public.</p>
+        <ul class="ledger" style="margin-top:16px">
+          {recentRounds.map((r) => (
+            <li>
+              <div>
+                <a class="name" href={`${base}startups/${r.slug}/`}>{r.startup}</a><br />
+                <span class="when">{fmtDate(r.round_date)} · {r.firms.map((f) => f.firm).join(', ') || 'No SIC-backed firm confirmed'}</span>
+                <div class="chips" style="margin-top:6px"><Chips nm={r.nm.kind} quality={r.quality} /></div>
+              </div>
+              <div class="amt">{r.round_amount_usd != null ? usdCompact(r.round_amount_usd) : <span class="blank">Undisclosed</span>}<br /><span class="chip m-round">all investors</span></div>
+            </li>
+          ))}
+        </ul>
+        <p><a href={`${base}startups/`}>All {stats.rounds} rounds</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

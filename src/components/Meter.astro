@@ -1,0 +1,9 @@
+---
+interface Props { label: string; value: string; pct: number | null; note: string }
+const { label, value, pct, note } = Astro.props;
+---
+<div class="meter">
+  <div class="lbl"><span>{label}</span><b class="num">{value}</b></div>
+  <div class="track" role="img" aria-label={`${label}: ${value}. ${note}`}><div class={`fill ${pct == null ? 'unknown' : ''}`} style={`width:${pct == null ? 100 : Math.max(2, Math.min(100, pct))}%`}></div></div>
+  <div class="note">{note}</div>
+</div>

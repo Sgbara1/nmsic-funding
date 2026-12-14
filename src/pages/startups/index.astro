@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chips from '../../components/Chips.astro';
+import { roundViews, stats } from '../../lib/data';
+import { usd, slugify, fmtDate, NM_LABEL, QUALITY_LABEL, DIRECT_SIC_TEXT, MONEY, type NmKind, type SourceQuality } from '../../lib/rules';
+const base = import.meta.env.BASE_URL;
+const years = [...new Set(roundViews.map((r) => (r.round_date ?? '').slice(0, 4)).filter(Boolean))].sort().reverse();
+const firms = [...new Set(roundViews.flatMap((r) => r.firms.map((f) => f.firm)))].sort((a, b) => a.localeCompare(b));
+const nmKinds: NmKind[] = ['hq_base', 'operations', 'history_link', 'unclassified', 'none'];
+const qualities: SourceQuality[] = ['original', 'secondary', 'aggregator', 'missing'];
+const norm = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+---
+<Base title="Startups and rounds" nav="startups/" description={`${stats.rounds} verified startup rounds at companies backed by SIC-backed venture firms. A sample, not a census. Round totals are all-investor totals.`}>
+  <p class="eyebrow">{MONEY.round.label}</p>
+  <h1>{stats.rounds} verified rounds. <span class="a">A sample, not the portfolio.</span></h1>
+  <p class="lede">Financings at startups whose investors include a firm the SIC has committed to. The total is what every investor put in. How much of it traces back to the SIC is not disclosed for any round.</p>
+  <div class="grid-3" style="margin-top:24px">
+    <div class="callout sample" style="margin:0"><span class="label">◔ Sample</span><p>{stats.roundsNov6} rows from the Nov 6 tracker plus {stats.roundsDec14} added Dec 14 from press releases. No fund is fully covered.</p></div>
+    <div class="callout" style="margin:0"><span class="label">Round total</span><p>All investors. {stats.roundsNumeric} of {stats.rounds} have a number; some include debt, credit or grants. Never summed on this site.</p></div>
+    <div class="callout missing" style="margin:0"><span class="label">? Direct SIC money</span><p>{DIRECT_SIC_TEXT}</p></div>
+  </div>
+
+  <section data-filter-root data-noun="rounds" style="margin-top:28px">
+    <form class="filters" aria-label="Filter rounds">
+      <label class="wide">Search<input type="search" data-filter="q" placeholder="Startup, investor as recorded, caveat" /></label>
+      <label>SIC-backed firm<select data-filter="firm" data-label="Firm"><option value="">Any firm</option>{firms.map((f) => <option value={slugify(f)}>{f}</option>)}</select></label>
+      <label>NM connection<select data-filter="nm" data-label="NM"><option value="">Any</option>{nmKinds.map((k) => <option value={k}>{NM_LABEL[k]}</option>)}</select></label>
+      <label>Year<select data-filter="year" data-label="Year"><option value="">All years</option>{years.map((y) => <option>{y}</option>)}</select></label>
+      <label>Source<select data-filter="quality" data-label="Source"><option value="">Any source</option>{qualities.map((q) => <option value={q}>{QUALITY_LABEL[q]}</option>)}</select></label>
+      <label class="check"><input type="checkbox" data-filter="noamount" data-label="Total undisclosed" />Total undisclosed</label>
+      <label class="check"><input type="checkbox" data-filter="conflict" data-label="Has a conflict" />Has a conflict</label>
+    </form>
+    <div class="result-bar"><span class="count" data-count aria-live="polite">{roundViews.length} rounds</span><span data-chips></span></div>
+    <div class="table-wrap stack">
+      <table data-filter-table>
+        <caption>Round totals are from all investors, not SIC money. {stats.startupStrings} distinct startup names as written; former names mean that is not a clean company count.</caption>
+        <thead><tr>
+          <th scope="col"><button class="sort" type="button">Startup</button></th>
+          <th scope="col" data-type="num"><button class="sort" type="button">Date</button></th>
+          <th scope="col" class="r" data-type="num"><button class="sort" type="button">Round total, all investors</button></th>
+          <th scope="col">SIC-backed firm named</th>
+          <th scope="col">Evidence</th>
+        </tr></thead>
+        <tbody>
+          {roundViews.map((r) => (
+            <tr
+              data-search={norm([r.startup, r.round_type, r.hq_nm_presence, r.sector, ...r.lead_investors, ...r.other_investors, ...r.sic_backed_funds, r.investor_attribution_raw, r.caveats, r.nm_presence].filter(Boolean).join(' '))}
+              data-firm={r.firms.map((f) => slugify(f.firm)).join(' ')}
+              data-nm={r.nm.kind}
+              data-year={(r.round_date ?? '').slice(0, 4)}
+              data-quality={r.quality}
+              data-noamount={r.round_amount_usd == null ? '1' : '0'}
+              data-conflict={r.conflict ? '1' : '0'}
+            >
+              <td data-sort={r.startup}><a class="name" href={`${base}startups/${r.slug}/`}>{r.startup}</a><span class="meta">{r.round_type ?? 'Type not recorded'}</span>{r.nonEquity && <span class="meta">Total may include debt, credit, grants or tranches</span>}</td>
+              <td class="num" data-label="Date" data-sort={r.round_date ?? ''}>{fmtDate(r.round_date)}</td>
+              <td class="num r" data-label="Round total, all investors" data-sort={r.round_amount_usd ?? ''}>{r.round_amount_usd != null ? usd(r.round_amount_usd) : <span class="blank">{r.round_amount_raw ? `Reported as ${r.round_amount_raw}` : 'Undisclosed'}</span>}</td>
+              <td data-label="SIC-backed firm named">{r.firms.length ? r.firms.map((f, i) => <>{i > 0 && ', '}{f.firm}{f.qualifier && <sup title={f.qualifier}>*</sup>}</>) : <span class="blank">None confirmed</span>}</td>
+              <td data-label="Evidence"><div class="chips"><Chips quality={r.quality} conflict={r.conflict} nm={r.nm.kind} /></div></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="empty" data-empty>No rounds match. Absence here means no verified row in this sample, not that no round happened.</p>
+    <p class="sub">* Attribution has a qualifier (for example a historic investor not named in this round). Open the row to read it.</p>
+  </section>
+</Base>

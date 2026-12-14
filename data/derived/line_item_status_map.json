@@ -1,0 +1,211 @@
+[
+  {
+    "action": "agenda_proposed_vote_not_minutes_confirmed",
+    "status": "proposed",
+    "label": "Proposed",
+    "meeting_types": [
+      "agenda"
+    ],
+    "count": 7
+  },
+  {
+    "action": "agenda_recommendation_requiring_vote",
+    "status": "proposed",
+    "label": "Proposed",
+    "meeting_types": [
+      "agenda"
+    ],
+    "count": 11
+  },
+  {
+    "action": "agenda_vote",
+    "status": "proposed",
+    "label": "Proposed",
+    "meeting_types": [
+      "agenda",
+      "agenda_mirror"
+    ],
+    "count": 16
+  },
+  {
+    "action": "agenda_vote_amount_per_SIC_release",
+    "status": "reported",
+    "label": "SIC reported",
+    "meeting_types": [
+      "agenda"
+    ],
+    "count": 2
+  },
+  {
+    "action": "agenda_vote_amount_secondary",
+    "status": "proposed",
+    "label": "Proposed",
+    "meeting_types": [
+      "agenda"
+    ],
+    "count": 1
+  },
+  {
+    "action": "approved",
+    "status": "confirmed",
+    "label": "Minutes confirmed",
+    "meeting_types": [
+      "minutes"
+    ],
+    "count": 1
+  },
+  {
+    "action": "approved_amount_secondary",
+    "status": "secondary",
+    "label": "Secondary report only",
+    "meeting_types": [
+      "minutes"
+    ],
+    "count": 1
+  },
+  {
+    "action": "approved_minutes",
+    "status": "confirmed",
+    "label": "Minutes confirmed",
+    "meeting_types": [
+      "minutes"
+    ],
+    "count": 3
+  },
+  {
+    "action": "approved_minutes_out_of_scope",
+    "status": "out_of_scope",
+    "label": "Outside VC scope",
+    "meeting_types": [
+      "minutes"
+    ],
+    "count": 2
+  },
+  {
+    "action": "approved_minutes_unreconciled_name",
+    "status": "confirmed",
+    "label": "Minutes confirmed",
+    "meeting_types": [
+      "minutes"
+    ],
+    "count": 1
+  },
+  {
+    "action": "approved_reallocation_minutes",
+    "status": "confirmed",
+    "label": "Minutes confirmed",
+    "meeting_types": [
+      "minutes"
+    ],
+    "count": 1
+  },
+  {
+    "action": "approved_up_to",
+    "status": "confirmed",
+    "label": "Minutes confirmed",
+    "meeting_types": [
+      "minutes"
+    ],
+    "count": 2
+  },
+  {
+    "action": "commitment_up_to_per_SIC_release",
+    "status": "reported",
+    "label": "SIC reported",
+    "meeting_types": [
+      "commitment_record_month_only"
+    ],
+    "count": 16
+  },
+  {
+    "action": "listed_no_per_fund_amount",
+    "status": "secondary",
+    "label": "Secondary report only",
+    "meeting_types": [
+      "secondary_list_not_meeting"
+    ],
+    "count": 2
+  },
+  {
+    "action": "reported_allocation",
+    "status": "secondary",
+    "label": "Secondary report only",
+    "meeting_types": [
+      "secondary_report_of_materials"
+    ],
+    "count": 4
+  },
+  {
+    "action": "reported_allocation_initial",
+    "status": "secondary",
+    "label": "Secondary report only",
+    "meeting_types": [
+      "secondary_report_of_materials"
+    ],
+    "count": 1
+  },
+  {
+    "action": "reported_approved",
+    "status": "secondary",
+    "label": "Secondary report only",
+    "meeting_types": [
+      "calendar_plus_secondary",
+      "secondary_report"
+    ],
+    "count": 10
+  },
+  {
+    "action": "reported_approved_up_to",
+    "status": "secondary",
+    "label": "Secondary report only",
+    "meeting_types": [
+      "calendar_plus_secondary"
+    ],
+    "count": 4
+  },
+  {
+    "action": "reported_commitment",
+    "status": "secondary",
+    "label": "Secondary report only",
+    "meeting_types": [
+      "secondary_report_of_materials"
+    ],
+    "count": 1
+  },
+  {
+    "action": "reported_commitment_May_2024",
+    "status": "reported",
+    "label": "SIC reported",
+    "meeting_types": [
+      "meeting_referenced"
+    ],
+    "count": 4
+  },
+  {
+    "action": "reported_commitment_or_reallocation",
+    "status": "secondary",
+    "label": "Secondary report only",
+    "meeting_types": [
+      "secondary_report_of_materials"
+    ],
+    "count": 2
+  },
+  {
+    "action": "reported_commitment_up_to",
+    "status": "secondary",
+    "label": "Secondary report only",
+    "meeting_types": [
+      "secondary_report_month_only"
+    ],
+    "count": 1
+  },
+  {
+    "action": "reported_revoted_approved_conflicts_SIC_PR_62M",
+    "status": "secondary",
+    "label": "Secondary report only",
+    "meeting_types": [
+      "secondary_report_of_materials"
+    ],
+    "count": 1
+  }
+]

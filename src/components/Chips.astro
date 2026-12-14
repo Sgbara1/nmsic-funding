@@ -1,0 +1,12 @@
+---
+// Renders the evidence state of a row as labelled chips. Shape and text carry meaning, not color alone.
+import { QUALITY_LABEL, STATUS_LABEL, NM_LABEL, type SourceQuality, type LineStatus, type NmKind } from '../lib/rules';
+interface Props { quality?: SourceQuality; conflict?: boolean; status?: LineStatus; nm?: NmKind; sample?: boolean; blank?: boolean }
+const { quality, conflict, status, nm, sample, blank } = Astro.props;
+---
+{status && <span class={`chip s-${status}`}>{STATUS_LABEL[status]}</span>}
+{conflict && <span class="chip e-conflict">Conflict noted</span>}
+{blank && <span class="chip e-missing">Amount not stated</span>}
+{quality && <span class={`chip e-${quality}`}>{QUALITY_LABEL[quality]}</span>}
+{nm && nm !== 'none' && <span class="chip nm">{NM_LABEL[nm]}</span>}
+{sample && <span class="chip e-sample">Verified sample</span>}
