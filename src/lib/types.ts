@@ -175,3 +175,17 @@ export interface Watermark {
     not_published: string[];
   };
 }
+
+export interface NmGroup {
+  startup: string;
+  dedupe_keys: string[];
+  reason?: string;
+  note?: string;
+}
+
+export interface NmClassification {
+  basis: string;
+  reviewed: string;
+  nm_based: NmGroup[];
+  nm_connected: NmGroup[];
+}

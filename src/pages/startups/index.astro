@@ -6,7 +6,7 @@ import { usd, slugify, fmtDate, NM_LABEL, QUALITY_LABEL, DIRECT_SIC_TEXT, MONEY,
 const base = import.meta.env.BASE_URL;
 const years = [...new Set(roundViews.map((r) => (r.round_date ?? '').slice(0, 4)).filter(Boolean))].sort().reverse();
 const firms = [...new Set(roundViews.flatMap((r) => r.firms.map((f) => f.firm)))].sort((a, b) => a.localeCompare(b));
-const nmKinds: NmKind[] = ['hq_base', 'operations', 'history_link', 'unclassified', 'none'];
+const nmKinds: NmKind[] = ['nm_based', 'nm_connected', 'unreviewed', 'none'];
 const qualities: SourceQuality[] = ['original', 'secondary', 'aggregator', 'missing'];
 const norm = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 ---

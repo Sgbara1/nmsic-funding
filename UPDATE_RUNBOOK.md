@@ -19,7 +19,7 @@ Updates are manual and reviewed. Nothing here runs on a schedule, and nothing is
 4. **Upsert by `dedupe_key`.** Never create a second row for an existing key. Preserve caveats, conflicts, former names, source type, and proposed versus confirmed. A new agenda item is `agenda_vote`; it becomes a minutes-confirmed line item only when minutes say so, and it never changes `funds.json` on an agenda alone.
 5. **Angel list.** Compare the file title, URL, row count and extracted-row SHA-256 with the watermark before reprocessing. Keep `angel_provisional_secondary_history.json` separate.
 6. **Validate.** `npm run derive && npm test && npm run build`. Validation checks schema, counts, totals, duplicate keys, money rules and internal links. A failure stops publication. If a headline count legitimately changes, update the pinned values in `tests/data.test.ts` and `scripts/validate.mjs` in the same pull request and say why.
-7. **Review `data/derived/nm_connection_review.json`.** Confirm any row with `needs_review: true` before it is used in a headline.
+7. **Review New Mexico rows.** A new round with `is_new_mexico: true` must be added to `data/nm_classification.json` (NM-based or NM-connected with a reason) or validation fails. Check `data/derived/nm_connection_review.json` for rows with `needs_review: true`.
 8. **Record the run.** Update `data/watermark.json` and append to `coverage/run_log.md`: sources checked, rows added or changed, blockers, exact coverage.
 9. **Open a pull request** for any material change rather than pushing uncertain extractions straight to main.
 10. **Notify** only on a meaningful change or a blocked source.

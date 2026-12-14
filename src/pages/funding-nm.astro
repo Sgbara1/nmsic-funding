@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import SourceLink from '../components/SourceLink.astro';
+import { nmClassification, roundViews, fundViews, stats, type RoundView } from '../lib/data';
+import { usd, fmtDate, DIRECT_SIC_TEXT, MONEY, QUALITY_LABEL } from '../lib/rules';
+import type { NmGroup } from '../lib/types';
+
+const base = import.meta.env.BASE_URL;
+const byKey = new Map(roundViews.map((r) => [r.dedupe_key, r]));
+const roundsOf = (g: NmGroup) => g.dedupe_keys.map((k) => byKey.get(k)!).filter(Boolean);
+const nRounds = (gs: NmGroup[]) => gs.reduce((a, g) => a + g.dedupe_keys.length, 0);
+const based = nmClassification.nm_based;
+const connected = nmClassification.nm_connected;
+const firmSlug = (firm: string) => fundViews.find((f) => f.firm === firm)?.slug;
+// Investors named in the data, minus those already listed as SIC-backed attribution.
+const otherNamed = (r: RoundView) => {
+  const sic = new Set(r.firms.map((f) => f.firm.toLowerCase()));
+  return [
+    ...r.lead_investors.map((n) => ({ n, t: 'lead, as recorded' })),
+    ...r.other_investors.map((n) => ({ n, t: 'named in data' })),
+  ].filter(({ n }) => !sic.has(n.toLowerCase()) && !r.sic_backed_funds.some((s) => s.toLowerCase().startsWith(n.toLowerCase())));
+};
+const sections = [
+  { id: 'based', title: 'NM-based', groups: based, intro: 'The recorded HQ or base is in New Mexico. This is the primary list.' },
+  { id: 'connected', title: 'NM-connected, not NM-based', groups: connected, intro: 'Recorded HQ outside New Mexico, with a New Mexico operation, project, grant, expansion or history. Kept separate so none of these reads as a New Mexico headquarters. Each says why it is here.' },
+];
+---
+<Base title="Funding NM" nav="funding-nm/" description={`New Mexico rows in the verified round sample: ${based.length} NM-based startups in ${nRounds(based)} rounds, and ${connected.length} NM-connected startups in ${nRounds(connected)} rounds, kept separate.`}>
+  <p class="eyebrow">Funding NM · reviewed {fmtDate(nmClassification.reviewed)}</p>
+  <h1>{based.length} New Mexico startups, <span class="a">{connected.length} more with a New Mexico link.</span></h1>
+  <p class="lede">These are the {nRounds(based) + nRounds(connected)} rounds the tracker flags as New Mexico, split honestly. {based.length} startups in {nRounds(based)} rounds are based here. {connected.length} startups in {nRounds(connected)} rounds are based elsewhere with an operation, project, grant or history here, and are not counted as New Mexico startups.</p>
+
+  <div class="lanes" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div class="lane lead commitment">
+      <span class="tag">NM-based</span>
+      <b class="big num">{based.length}</b>
+      <p>startups, {nRounds(based)} rounds</p>
+    </div>
+    <div class="lane round">
+      <span class="tag">NM-connected, not NM-based</span>
+      <b class="big num">{connected.length}</b>
+      <p>startups, {nRounds(connected)} rounds</p>
+    </div>
+    <div class="lane direct">
+      <span class="tag">{MONEY.direct.label}</span>
+      <b class="big num" style="font-size:28px;line-height:1.15">Not disclosed</b>
+      <p>for any of these {nRounds(based) + nRounds(connected)} rounds. SIC is an LP in the fund.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:20px"><span class="label">Read before quoting</span>
+    <p>Round totals are all-investor totals, not SIC money. SIC-backed firm attribution is shown exactly as recorded, with its caveats: fund vintage is often not public, a historic investor is not necessarily a participant in that round, and Qunnect has no confirmed SIC-backed fund in the data. Investors listed are only those named in the data; older tracker rows do not record other investors systematically.</p>
+  </div>
+  <p class="sub">{nmClassification.basis} The classification lives in <code>data/nm_classification.json</code> and does not edit source facts in <code>data/rounds.json</code>. {stats.nmCounts.unreviewed ?? 0} other rounds also mention New Mexico but are outside this reviewed list; see the <a href={`${base}methodology/#nm`}>method</a>.</p>
+
+  {sections.map((sec) => (
+    <section aria-labelledby={`sec-${sec.id}`}>
+      <p class="eyebrow">{sec.groups.length} startups · {nRounds(sec.groups)} rounds</p>
+      <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
+      <p class="sub">{sec.intro}</p>
+      {sec.groups.map((g) => {
+        const rs = roundsOf(g);
+        return (
+          <article class="card" style="margin-top:16px" aria-labelledby={`g-${rs[0]?.slug}`}>
+            <div class="section-head" style="margin-bottom:6px">
+              <h3 id={`g-${rs[0]?.slug}`}>{g.startup}</h3>
+              <span class="chip e-sample">{rs.length} round{rs.length === 1 ? '' : 's'}</span>
+            </div>
+            {g.reason && <p style="margin:4px 0 0"><strong>Why it is here:</strong> {g.reason}</p>}
+            {g.note && <p class="sub" style="margin:4px 0 0">{g.note}</p>}
+            <div class="table-wrap stack" style="margin-top:14px">
+              <table>
+                <thead><tr><th scope="col">Round as recorded</th><th scope="col" class="r">Round total, all investors</th><th scope="col">SIC-backed firm in data</th><th scope="col">Other investors in data</th><th scope="col">Source</th></tr></thead>
+                <tbody>
+                  {rs.map((r) => {
+                    const others = otherNamed(r);
+                    return (
+                      <tr>
+                        <td><a class="name" href={`${base}startups/${r.slug}/`}>{r.startup}</a><span class="meta">{fmtDate(r.round_date)} · {r.round_type ?? 'Type not recorded'}</span><span class="meta">{r.hq ?? r.hq_nm_presence}</span></td>
+                        <td class="num r" data-label="Round total, all investors">{r.round_amount_usd != null ? usd(r.round_amount_usd) : <span class="blank">Undisclosed</span>}<span class="meta">Not SIC money</span>{r.nonEquity && <span class="meta">May include debt, credit, grants or tranches</span>}</td>
+                        <td data-label="SIC-backed firm in data">{r.firms.length ? r.firms.map((f) => <span style="display:block">{firmSlug(f.firm) ? <a href={`${base}funds/${firmSlug(f.firm)}/`}>{f.firm}</a> : f.firm}{f.qualifier && <span class="meta">{f.qualifier}</span>}</span>) : <span class="blank">None confirmed in data</span>}{r.investor_attribution_raw && r.firms.length === 0 && <span class="meta">{r.investor_attribution_raw}</span>}</td>
+                        <td data-label="Other investors in data">{others.length ? others.map((o) => <span style="display:block">{o.n} <span class="blank">({o.t})</span></span>) : <span class="blank">None named in the data for this row</span>}</td>
+                        <td data-label="Source"><SourceLink url={r.press_release_url} label={r.press_release_url ? new URL(r.press_release_url).hostname.replace(/^www\./, '') : ''} /><span class="meta">{QUALITY_LABEL[r.quality]}</span></td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p class="blank" style="margin:10px 0 0">Direct SIC money: {DIRECT_SIC_TEXT}</p>
+            {rs.flatMap((r) => r.allCaveats.map((c) => ({ c, r }))).length > 0 && (
+              <details class="data-table"><summary>Caveats for these rounds</summary>
+                {rs.map((r) => r.allCaveats.map((c) => <p class="sub" style="font-size:14px"><strong>{fmtDate(r.round_date)}:</strong> {c}</p>))}
+              </details>
+            )}
+          </article>
+        );
+      })}
+    </section>
+  ))}
+</Base>

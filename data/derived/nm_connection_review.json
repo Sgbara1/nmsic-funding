@@ -1,8 +1,13 @@
 {
-  "generated_by": "scripts/derive.ts from src/lib/rules.ts classifyNm()",
+  "generated_by": "scripts/derive.ts: reviewed kind from data/nm_classification.json, derived kind from src/lib/rules.ts classifyNm()",
   "rule_summary": "hq_base: primary location (text before the first \"(\" or \";\", or the hq field) is in NM. operations: NM named with operations, project, campus, testbed, manufacturing, expansion or device language. history_link: NM named with founding, spinout or grant language. unclassified: NM named, no rule matched. The is_new_mexico flag is shown for comparison only.",
-  "note": "flag_differs_from_hq_call shows where is_new_mexico: true is not an NM HQ (expected: the flag mixes concepts). needs_review is true when no rule matched, or when the flag and the derived call contradict each other outright. A person should confirm these before any headline uses them.",
+  "note": "The site shows reviewed_kind. derived_kind is a cross-check by rule. needs_review is true for rows that name New Mexico but are outside the reviewed list. rule_agrees_with_review is false where the rule and the human review differ; the review wins.",
   "counts": {
+    "nm_connected": 9,
+    "unreviewed": 3,
+    "nm_based": 9
+  },
+  "derived_counts": {
     "operations": 8,
     "hq_base": 10,
     "unclassified": 1,
@@ -14,11 +19,13 @@
       "round_date": "2026-09-24",
       "dedupe_key": "mesa-quantum|2026-09-24|11800000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_connected",
+      "reviewed_label": "NM-connected, not NM-based",
       "derived_kind": "operations",
       "derived_label": "NM operations or project",
       "rule": "NM named with operations, project or facility language",
       "evidence": "expanding NM characterisation/manufacturing",
-      "flag_differs_from_hq_call": true,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -26,23 +33,27 @@
       "round_date": "2026-08-19",
       "dedupe_key": "castelion|2026-08-19|1000000000",
       "is_new_mexico_flag": false,
+      "reviewed_kind": "unreviewed",
+      "reviewed_label": "NM mention, not reviewed",
       "derived_kind": "operations",
       "derived_label": "NM operations or project",
       "rule": "NM named with operations, project or facility language",
       "evidence": "Project Ranger, Sandoval County, NM; mixing propellant in New Mexico per release",
-      "flag_differs_from_hq_call": false,
-      "needs_review": false
+      "rule_agrees_with_review": null,
+      "needs_review": true
     },
     {
       "startup": "Photon Queue",
       "round_date": "2026-07-21",
       "dedupe_key": "photon-queue|2026-07-21|4000000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_connected",
+      "reviewed_label": "NM-connected, not NM-based",
       "derived_kind": "operations",
       "derived_label": "NM operations or project",
       "rule": "NM named with operations, project or facility language",
       "evidence": "NM expansion: $500k NM EDD/Roadrunner funding; first device at Sandia",
-      "flag_differs_from_hq_call": true,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -50,11 +61,13 @@
       "round_date": "2026-02-26",
       "dedupe_key": "bandelier-technologies|2026-02-26|None",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_based",
+      "reviewed_label": "NM-based",
       "derived_kind": "hq_base",
       "derived_label": "NM HQ or base, as sourced",
       "rule": "Primary location is in New Mexico",
       "evidence": "Santa Fe, NM",
-      "flag_differs_from_hq_call": false,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -62,11 +75,13 @@
       "round_date": "2026-02-10",
       "dedupe_key": "perseus-materials|2026-02-10|None",
       "is_new_mexico_flag": false,
+      "reviewed_kind": "unreviewed",
+      "reviewed_label": "NM mention, not reviewed",
       "derived_kind": "unclassified",
       "derived_label": "NM mention, unclassified",
       "rule": "NM named but no rule matched; needs review",
       "evidence": "Incubated by Roadrunner Venture Studios, Albuquerque; backed early by Roadrunner Fund",
-      "flag_differs_from_hq_call": false,
+      "rule_agrees_with_review": null,
       "needs_review": true
     },
     {
@@ -74,11 +89,13 @@
       "round_date": "2026-01-19",
       "dedupe_key": "carbogenics|2026-01-19|3000000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_connected",
+      "reviewed_label": "NM-connected, not NM-based",
       "derived_kind": "history_link",
       "derived_label": "NM history or link",
       "rule": "NM named with founding, spinout or grant language",
       "evidence": "NM link: grants from New Mexico Gas / NM EDD; US manufacturing expansion planned",
-      "flag_differs_from_hq_call": true,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -86,11 +103,13 @@
       "round_date": "2025-12-17",
       "dedupe_key": "daisy-genomics|2025-12-17|2500000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_based",
+      "reviewed_label": "NM-based",
       "derived_kind": "hq_base",
       "derived_label": "NM HQ or base, as sourced",
       "rule": "Primary location is in New Mexico",
       "evidence": "Albuquerque, NM",
-      "flag_differs_from_hq_call": false,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -98,11 +117,13 @@
       "round_date": "2025-12-05",
       "dedupe_key": "castelion|2025-12-05|350000000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_connected",
+      "reviewed_label": "NM-connected, not NM-based",
       "derived_kind": "operations",
       "derived_label": "NM operations or project",
       "rule": "NM named with operations, project or facility language",
       "evidence": "Project Ranger, Sandoval County, NM",
-      "flag_differs_from_hq_call": true,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -110,11 +131,13 @@
       "round_date": "2025-12-01",
       "dedupe_key": "circular-genomics|2025-12-01|15000000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_connected",
+      "reviewed_label": "NM-connected, not NM-based",
       "derived_kind": "history_link",
       "derived_label": "NM history or link",
       "rule": "NM named with founding, spinout or grant language",
       "evidence": "founded in Albuquerque, NM; UNM spinout",
-      "flag_differs_from_hq_call": true,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -122,11 +145,13 @@
       "round_date": "2025-06-24",
       "dedupe_key": "qunnect|2025-06-24|10000000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_connected",
+      "reviewed_label": "NM-connected, not NM-based",
       "derived_kind": "operations",
       "derived_label": "NM operations or project",
       "rule": "NM named with operations, project or facility language",
       "evidence": "quantum testbed also in Albuquerque, NM",
-      "flag_differs_from_hq_call": true,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -134,11 +159,13 @@
       "round_date": "2025-05-12",
       "dedupe_key": "x-bow-systems|2025-05-12|105000000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_based",
+      "reviewed_label": "NM-based",
       "derived_kind": "hq_base",
       "derived_label": "NM HQ or base, as sourced",
       "rule": "Primary location is in New Mexico",
       "evidence": "Albuquerque, NM",
-      "flag_differs_from_hq_call": false,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -146,11 +173,13 @@
       "round_date": "2025-04-22",
       "dedupe_key": "ubiqd|2025-04-22|20000000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_based",
+      "reviewed_label": "NM-based",
       "derived_kind": "hq_base",
       "derived_label": "NM HQ or base, as sourced",
       "rule": "Primary location is in New Mexico",
       "evidence": "Los Alamos, NM",
-      "flag_differs_from_hq_call": false,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -158,11 +187,13 @@
       "round_date": "2025-04-14",
       "dedupe_key": "space-kinetic|2025-04-14|12000000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_based",
+      "reviewed_label": "NM-based",
       "derived_kind": "hq_base",
       "derived_label": "NM HQ or base, as sourced",
       "rule": "Primary location is in New Mexico",
       "evidence": "Albuquerque, NM",
-      "flag_differs_from_hq_call": false,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -170,23 +201,27 @@
       "round_date": "2025-03-26",
       "dedupe_key": "xgs-energy|2025-03-26|13000000",
       "is_new_mexico_flag": false,
+      "reviewed_kind": "unreviewed",
+      "reviewed_label": "NM mention, not reviewed",
       "derived_kind": "operations",
       "derived_label": "NM operations or project",
       "rule": "NM named with operations, project or facility language",
       "evidence": "Flagship project in New Mexico per Anzu/XGS Nov 2026 release; NM Meta project in prior sample",
-      "flag_differs_from_hq_call": false,
-      "needs_review": false
+      "rule_agrees_with_review": null,
+      "needs_review": true
     },
     {
       "startup": "Breezy Med (formerly Build With Robots)",
       "round_date": "2025-03-04",
       "dedupe_key": "breezy-med-formerly-build-with-robots|2025-03-04|None",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_based",
+      "reviewed_label": "NM-based",
       "derived_kind": "hq_base",
       "derived_label": "NM HQ or base, as sourced",
       "rule": "Primary location is in New Mexico",
       "evidence": "Albuquerque, NM",
-      "flag_differs_from_hq_call": false,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -194,11 +229,13 @@
       "round_date": "2024-10-25",
       "dedupe_key": "pacific-fusion|2024-10-25|900000000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_connected",
+      "reviewed_label": "NM-connected, not NM-based",
       "derived_kind": "operations",
       "derived_label": "NM operations or project",
       "rule": "NM named with operations, project or facility language",
       "evidence": "$1B Albuquerque, NM campus; Los Lunas Build Center",
-      "flag_differs_from_hq_call": true,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -206,11 +243,13 @@
       "round_date": "2024-08-06",
       "dedupe_key": "nob-hill-therapeutics|2024-08-06|3000000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_based",
+      "reviewed_label": "NM-based",
       "derived_kind": "hq_base",
       "derived_label": "NM HQ or base, as sourced",
       "rule": "Primary location is in New Mexico",
       "evidence": "Albuquerque, NM",
-      "flag_differs_from_hq_call": false,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -218,11 +257,13 @@
       "round_date": "2024-01-24",
       "dedupe_key": "circular-genomics|2024-01-24|8300000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_connected",
+      "reviewed_label": "NM-connected, not NM-based",
       "derived_kind": "hq_base",
       "derived_label": "NM HQ or base, as sourced",
       "rule": "Primary location is in New Mexico",
       "evidence": "Albuquerque, NM",
-      "flag_differs_from_hq_call": false,
+      "rule_agrees_with_review": false,
       "needs_review": false
     },
     {
@@ -230,11 +271,13 @@
       "round_date": "2023-03-07",
       "dedupe_key": "xgs-energy|2023-03-07|14000000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_connected",
+      "reviewed_label": "NM-connected, not NM-based",
       "derived_kind": "operations",
       "derived_label": "NM operations or project",
       "rule": "NM named with operations, project or facility language",
       "evidence": "150 MW Meta project in NM",
-      "flag_differs_from_hq_call": true,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -242,11 +285,13 @@
       "round_date": "2021-10-18",
       "dedupe_key": "armonica-technologies-now-daisy-genomics|2021-10-18|2000000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_based",
+      "reviewed_label": "NM-based",
       "derived_kind": "hq_base",
       "derived_label": "NM HQ or base, as sourced",
       "rule": "Primary location is in New Mexico",
       "evidence": "Albuquerque, NM",
-      "flag_differs_from_hq_call": false,
+      "rule_agrees_with_review": true,
       "needs_review": false
     },
     {
@@ -254,11 +299,13 @@
       "round_date": null,
       "dedupe_key": "apaluma|seed-july-2026-exact-day-conflicts-across-sources-16-21-july|5550000",
       "is_new_mexico_flag": true,
+      "reviewed_kind": "nm_based",
+      "reviewed_label": "NM-based",
       "derived_kind": "hq_base",
       "derived_label": "NM HQ or base, as sourced",
       "rule": "Primary location is in New Mexico",
       "evidence": "Albuquerque, NM",
-      "flag_differs_from_hq_call": false,
+      "rule_agrees_with_review": true,
       "needs_review": false
     }
   ]

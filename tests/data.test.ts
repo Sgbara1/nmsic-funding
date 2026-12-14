@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   funds, rounds, meetings, angel, docInventory, archive, sources,
-  stats, roundViews, fundViews, meetingViews, lineViews, angelViews,
+  stats, roundViews, fundViews, meetingViews, lineViews, angelViews, nmClassification,
 } from '../src/lib/data';
 import { lineStatus, classifyNm, usd, DIRECT_SIC_TEXT, MONEY } from '../src/lib/rules';
 
@@ -107,16 +107,27 @@ describe('money and evidence rules', () => {
   });
 });
 
-describe('New Mexico connection is derived, not the is_new_mexico flag', () => {
-  it('splits the 18 flagged rows into separate concepts', () => {
+describe('New Mexico connection: reviewed list for the 18 flagged rows, rule as cross-check', () => {
+  it('Funding NM is 8 NM-based startups / 9 rounds and 8 NM-connected / 9 rounds, covering exactly the 18 flagged rows', () => {
+    const n = (gs: { dedupe_keys: string[] }[]) => gs.reduce((a, g) => a + g.dedupe_keys.length, 0);
+    expect(nmClassification.nm_based.length).toBe(8);
+    expect(nmClassification.nm_connected.length).toBe(8);
+    expect(n(nmClassification.nm_based)).toBe(9);
+    expect(n(nmClassification.nm_connected)).toBe(9);
     const flagged = roundViews.filter((r) => r.is_new_mexico);
-    const kinds = new Set(flagged.map((r) => r.nm.kind));
-    expect(kinds.has('hq_base')).toBe(true);
-    expect(kinds.has('operations')).toBe(true);
-    expect(kinds.has('history_link')).toBe(true);
-    expect(flagged.some((r) => r.nm.kind === 'none')).toBe(false);
+    expect(flagged.length).toBe(18);
+    expect(flagged.every((r) => r.nm.kind === 'nm_based' || r.nm.kind === 'nm_connected')).toBe(true);
+    expect(roundViews.filter((r) => !r.is_new_mexico).every((r) => r.nm.kind === 'unreviewed' || r.nm.kind === 'none')).toBe(true);
+    expect(nmClassification.nm_connected.every((g) => g.reason)).toBe(true);
   });
-  it('classifies known examples', () => {
+  it('groups Daisy Genomics and Circular Genomics as one startup each, two rounds', () => {
+    expect(nmClassification.nm_based.find((g) => g.startup === 'Daisy Genomics')!.dedupe_keys.length).toBe(2);
+    expect(nmClassification.nm_connected.find((g) => g.startup === 'Circular Genomics')!.dedupe_keys.length).toBe(2);
+  });
+  it('Qunnect has no confirmed SIC-backed fund', () => {
+    expect(roundViews.find((r) => r.startup === 'Qunnect')!.firms).toEqual([]);
+  });
+  it('rule cross-check classifies known examples', () => {
     expect(classifyNm({ hq_nm_presence: 'Albuquerque, NM' }).kind).toBe('hq_base');
     expect(classifyNm({ hq_nm_presence: 'Fremont, CA ($1B Albuquerque, NM campus; Los Lunas Build Center)' }).kind).toBe('operations');
     expect(classifyNm({ hq_nm_presence: 'San Diego, CA (founded in Albuquerque, NM; UNM spinout)' }).kind).toBe('history_link');

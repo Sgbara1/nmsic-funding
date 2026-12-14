@@ -15,6 +15,25 @@ Repository: `Sgbara1/nmsic-funding`. Solomon created it Dec 14, 2026; it was ver
 3. If `gh` is missing, unauthenticated, or lacks permission, stop the GitHub step and ask Solomon to authenticate. You may continue the local build while waiting only if he agrees.
 4. Never ask him to paste a token or password into chat, code, a commit, or an environment file. Because the repository was verified public, never commit private tracker URLs, local paths, internal IDs, or secrets.
 
+## 0A. Current state and Funding NM requirement (updated Dec 14, 2026)
+
+This section supersedes any older statement below that no site exists, that deployment is only a later option, or that the New Mexico rows are unclassified. Verify the live repository before changing anything.
+
+- Repository: `https://github.com/Sgbara1/nmsic-funding`, public, default branch `main`. It now contains the redacted Dec 14 data bundle plus a dependency-light static site: `index.html`, `assets/app.js`, `assets/styles.css`, canonical JSON read at runtime from `data/`, `scripts/validate.mjs`, `package.json`, and `netlify.toml`. No database, login, analytics, or runtime API. Preserve this working site and its data rules in any redesign; the Astro suggestion below is not a reason to discard verified behavior.
+- Netlify: `netlify.toml` is configured with build command `node scripts/validate.mjs`, publish directory `.`, and basic headers, so failed validation stops a deploy. No Netlify site URL or confirmed GitHub-to-Netlify connection is recorded in the repository as of this update; README.md gives the one import step (Add new site, Import an existing project, GitHub, select `Sgbara1/nmsic-funding`). Do not claim a live Netlify deployment or invent a URL until Solomon confirms the connection. No environment variables or secrets are needed.
+- Colors: use the existing NMSIC-site colors sampled from sic.state.nm.us on Dec 14, 2026: `#2F3E4A`, `#5B95C6`, `#09417F`, `#1C619B`, `#879FC0`, `#B1C0D6`, `#A6CADF`, `#FFFFFF`, `#FFFDF8`, `#000000`. These are sampled colors, not an official NMSIC palette; no official palette is published. Say so on the site. This supersedes the sand/clay/turquoise direction below.
+
+### Required tab: Funding NM
+
+Keep a **Funding NM** tab, grouped by startup, covering exactly the 18 `rounds.json` rows with `is_new_mexico: true`. The reviewed classification is stored separately in `data/nm_classification.json` (derived only from `hq_nm_presence`, `hq`, `nm_presence`, and row caveats; source facts in `rounds.json` are unchanged) and is enforced by `scripts/validate.mjs`. Do not invent headquarters or investors.
+
+**NM-based, primary list: 8 startups, 9 rounds.** UbiQD (Los Alamos, NM); Space Kinetic (Albuquerque, NM); Bandelier Technologies (Santa Fe, NM); Daisy Genomics as one startup in two rounds, including Armonica Technologies (now Daisy Genomics); Nob Hill Therapeutics; Breezy Med (formerly Build With Robots); X-Bow Systems; Apaluma.
+
+**NM-connected, not NM-based, separate section with the recorded reason for each: 8 startups, 9 rounds.** Qunnect (Brooklyn, NY; quantum testbed also in Albuquerque); Carbogenics (Edinburgh, United Kingdom; New Mexico Gas / NM EDD grants); Circular Genomics in two rounds (Albuquerque, NM in the 2024 row; San Diego, CA in the December 2025 row, founded in Albuquerque, UNM spinout); Photon Queue (Champaign, IL; NM expansion); Mesa Quantum (Boulder, CO; expanding NM characterisation/manufacturing); XGS Energy (Palo Alto, CA; 150 MW Meta project in NM); Pacific Fusion (Fremont, CA; Albuquerque campus / Los Lunas Build Center); Castelion (Torrance, CA; Project Ranger, Sandoval County, NM).
+
+For every round show: the round as recorded, its total explicitly labelled an all-investor total and not SIC money, the SIC-backed VC firm attribution recorded in the data, the other investors named in the data, direct SIC money as not disclosed, caveats, and the source link. Show both counts (8 startups / 9 rounds in each section, 18 flagged rows total). Caveats control the attribution: Qunnect has no confirmed SIC-backed fund in the data (`sic_backed_funds` is empty; Roadrunner quantum-studio tenant/coalition link only), Tramway Ventures is recorded as a historic investor not named in Circular Genomics' December 2025 release, fund-vintage attribution is often not public, and older tracker rows do not systematically record other investors. Never present the 18 flagged rows as 18 New Mexico startups or an NM headquarters count.
+
+
 ## 1. Mission and audience
 
 Make it possible to answer, in seconds and with sources:

@@ -12,15 +12,16 @@ import sourcesJson from '../../data/sources.json';
 import watermarkJson from '../../data/watermark.json';
 import docsJson from '../../data/document_inventory_2024_2026.json';
 import archiveJson from '../../data/realfile_archive_inventory.json';
+import nmJson from '../../data/nm_classification.json';
 
 import type {
   Fund, Round, MeetingEntry, LineItem, AngelRow, PressRelease, SourceRow,
-  Watermark, DocumentInventory, ArchiveInventory,
+  Watermark, DocumentInventory, ArchiveInventory, NmClassification, NmGroup,
 } from './types';
 import {
   slugify, shortHash, classifyNm, lineStatus, parseBackedFund, roundSourceQuality,
   fundSourceQuality, hasConflict, sortKey,
-  type NmClass, type LineStatus, type FirmRef, type SourceQuality,
+  type NmClass, type NmKind, type LineStatus, type FirmRef, type SourceQuality,
 } from './rules';
 
 export const funds = fundsJson as unknown as Fund[];
@@ -33,6 +34,11 @@ export const sources = sourcesJson as unknown as SourceRow[];
 export const watermark = watermarkJson as unknown as Watermark;
 export const docInventory = docsJson as unknown as DocumentInventory;
 export const archive = archiveJson as unknown as ArchiveInventory;
+export const nmClassification = nmJson as unknown as NmClassification;
+
+const reviewedNm = new Map<string, { kind: 'nm_based' | 'nm_connected'; group: NmGroup }>();
+for (const g of nmClassification.nm_based) for (const k of g.dedupe_keys) reviewedNm.set(k, { kind: 'nm_based', group: g });
+for (const g of nmClassification.nm_connected) for (const k of g.dedupe_keys) reviewedNm.set(k, { kind: 'nm_connected', group: g });
 
 /* ---------- funds ---------- */
 
@@ -45,9 +51,18 @@ export interface FundView extends Fund {
 
 /* ---------- rounds ---------- */
 
+export interface NmDisplay {
+  kind: NmKind;
+  /** Reviewed group name (e.g. Daisy Genomics for the Armonica row), if reviewed. */
+  group: string | null;
+  /** Recorded reason (NM-connected) or the derived rule's evidence (unreviewed). */
+  reason: string | null;
+}
+
 export interface RoundView extends Round {
   slug: string;
-  nm: NmClass;
+  nm: NmDisplay;
+  derivedNm: NmClass;
   firms: FirmRef[];
   quality: SourceQuality;
   conflict: boolean;
@@ -57,6 +72,14 @@ export interface RoundView extends Round {
 }
 
 const knownFirms = new Set(funds.map((f) => f.firm));
+
+function nmDisplay(r: Round): NmDisplay {
+  const rev = reviewedNm.get(r.dedupe_key);
+  if (rev) return { kind: rev.kind, group: rev.group.startup, reason: rev.group.reason ?? rev.group.note ?? null };
+  const d = classifyNm(r);
+  if (d.kind === 'none') return { kind: 'none', group: null, reason: null };
+  return { kind: 'unreviewed', group: null, reason: `${d.evidence} (derived rule: ${d.rule})` };
+}
 
 export const roundViews: RoundView[] = rounds
   .map((r) => {
@@ -69,7 +92,8 @@ export const roundViews: RoundView[] = rounds
     return {
       ...r,
       slug: slugify(r.dedupe_key),
-      nm: classifyNm(r),
+      nm: nmDisplay(r),
+      derivedNm: classifyNm(r),
       firms,
       quality: roundSourceQuality(r.source_type, r.press_release_url),
       conflict: hasConflict(r.caveats),

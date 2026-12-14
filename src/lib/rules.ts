@@ -157,9 +157,24 @@ export function parseBackedFund(raw: string, knownFirms: Set<string>): FirmRef {
 
 /* ---------- New Mexico connection ---------- */
 
-export type NmKind = 'hq_base' | 'operations' | 'history_link' | 'none' | 'unclassified';
+/**
+ * Display vocabulary. The 18 is_new_mexico rows use the reviewed classification in
+ * data/nm_classification.json (Solomon, Dec 14 2026). Any other row that names New Mexico
+ * is shown as an unreviewed mention with the derived rule beside it.
+ */
+export type NmKind = 'nm_based' | 'nm_connected' | 'unreviewed' | 'none';
 
 export const NM_LABEL: Record<NmKind, string> = {
+  nm_based: 'NM-based',
+  nm_connected: 'NM-connected, not NM-based',
+  unreviewed: 'NM mention, not reviewed',
+  none: 'No NM connection recorded',
+};
+
+/** Derived by rule from location text, used for review and for rows outside the reviewed list. */
+export type DerivedNmKind = 'hq_base' | 'operations' | 'history_link' | 'none' | 'unclassified';
+
+export const DERIVED_NM_LABEL: Record<DerivedNmKind, string> = {
   hq_base: 'NM HQ or base, as sourced',
   operations: 'NM operations or project',
   history_link: 'NM history or link',
@@ -168,7 +183,7 @@ export const NM_LABEL: Record<NmKind, string> = {
 };
 
 export interface NmClass {
-  kind: NmKind;
+  kind: DerivedNmKind;
   rule: string;
   evidence: string;
 }

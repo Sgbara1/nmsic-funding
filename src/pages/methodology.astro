@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import { sources, press, stats, watermark, archive } from '../lib/data';
-import { MONEY, STATUS_LABEL, STATUS_HELP, NM_LABEL, QUALITY_LABEL, isPrivateRef, fmtDate, type LineStatus, type NmKind } from '../lib/rules';
+import { sources, press, stats, watermark, archive, nmClassification } from '../lib/data';
+import { MONEY, STATUS_LABEL, STATUS_HELP, QUALITY_LABEL, isPrivateRef, fmtDate, type LineStatus } from '../lib/rules';
 import { buildNmReview, buildStatusMap } from '../lib/review';
 const nm = buildNmReview();
 const statusMap = buildStatusMap();
 const kindOf = (p: { title: string; summary: string; date: string | null }) =>
   /index/i.test(p.title) ? 'Index page' : /press release/i.test(p.summary) || (/commits|marks/i.test(p.title) && p.date) ? 'SIC venture press release' : 'SIC publication';
 const repo = 'https://github.com/Sgbara1/nmsic-funding/blob/main/';
+const base = import.meta.env.BASE_URL;
 ---
 <Base title="Sources and methodology" nav="methodology/" description="How NMSIC Funding separates five kinds of money, labels proposed versus confirmed, classifies New Mexico connections, and what is still missing.">
   <div class="prose">
@@ -35,13 +36,13 @@ const repo = 'https://github.com/Sgbara1/nmsic-funding/blob/main/';
     <ul>{(['confirmed', 'reported', 'secondary', 'proposed', 'out_of_scope'] as LineStatus[]).map((s) => <li><strong>{STATUS_LABEL[s]}:</strong> {STATUS_HELP[s]}</li>)}</ul>
 
     <h2 id="nm">New Mexico connection</h2>
-    <p>The tracker’s <code>is_new_mexico</code> flag is true for {stats.roundsIsNmFlag} rounds, but it mixes companies based in New Mexico with out-of-state companies that have a plant, project, grant or history here. So we do not use it for labels. Instead we derive one of these from the location text, by rule:</p>
-    <ul>{(['hq_base', 'operations', 'history_link', 'unclassified'] as NmKind[]).map((k) => <li><strong>{NM_LABEL[k]}</strong> ({nm.counts[k] ?? 0} rounds)</li>)}</ul>
-    <p class="sub">{nm.rule_summary}</p>
+    <p>The tracker’s <code>is_new_mexico</code> flag is true for {stats.roundsIsNmFlag} rounds, but it mixes companies based in New Mexico with out-of-state companies that have a plant, project, grant or history here. So labels come from a reviewed classification of those {stats.roundsIsNmFlag} rows (<a href={`${repo}data/nm_classification.json`}>data/nm_classification.json</a>, reviewed {nmClassification.reviewed}): <strong>NM-based</strong> ({nmClassification.nm_based.length} startups, {nm.counts.nm_based ?? 0} rounds) and <strong>NM-connected, not NM-based</strong> ({nmClassification.nm_connected.length} startups, {nm.counts.nm_connected ?? 0} rounds). They are listed on <a href={`${base}funding-nm/`}>Funding NM</a>.</p>
+    <p class="sub">{nmClassification.basis}</p>
+    <p>A rule in <code>classifyNm()</code> cross-checks every row from its location text. {nm.counts.unreviewed ?? 0} rows outside the reviewed list also name New Mexico; they show as “NM mention, not reviewed” and are not counted on Funding NM.</p>
     <div class="table-wrap stack" style="margin-top:12px"><table>
       <caption>Review file: <a href={`${repo}data/derived/nm_connection_review.json`}>data/derived/nm_connection_review.json</a></caption>
-      <thead><tr><th>Startup</th><th>Derived</th><th>Flag</th><th>Evidence</th></tr></thead>
-      <tbody>{nm.rows.map((r) => <tr><td><strong>{r.startup}</strong><span class="meta">{r.round_date}</span></td><td data-label="Derived">{r.derived_label}{r.needs_review && <><br /><span class="chip e-missing">Needs review</span></>}</td><td class="mono" data-label="Flag">{String(r.is_new_mexico_flag)}</td><td data-label="Evidence">{r.evidence}</td></tr>)}</tbody>
+      <thead><tr><th>Startup</th><th>Shown as</th><th>Rule cross-check</th><th>Evidence</th></tr></thead>
+      <tbody>{nm.rows.map((r) => <tr><td><strong>{r.startup}</strong><span class="meta">{r.round_date}</span></td><td data-label="Shown as">{r.reviewed_label}{r.needs_review && <><br /><span class="chip e-missing">Not reviewed</span></>}</td><td data-label="Rule cross-check">{r.derived_label}{r.rule_agrees_with_review === false && <><br /><span class="chip e-conflict">Rule differs; review wins</span></>}</td><td data-label="Evidence">{r.evidence}</td></tr>)}</tbody>
     </table></div>
 
     <h2 id="quality">Source quality</h2>

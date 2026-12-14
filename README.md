@@ -50,7 +50,7 @@ Not loaded by the site, on purpose:
 Five kinds of money are never added together, charted on one axis, or labelled with each other's words: SIC commitment to a fund; startup round total from all investors; direct SIC money per startup (not disclosed for any round: "Not disclosed: SIC is an LP in the fund."); Angel tax credit; Angel investment amount. Blank means undisclosed or unverified, never zero.
 
 - **Proposed versus confirmed.** Meeting line items show one of five states: Minutes confirmed, SIC reported, Secondary report only, Proposed, Outside VC scope. The raw `action` text is always shown beside it. Mapping: `lineStatus()` in `src/lib/rules.ts`, written out in `data/derived/line_item_status_map.json`. Proposals never enter the funds total.
-- **New Mexico connection.** `is_new_mexico` mixes HQ with operations and history, so it is not used for labels. `classifyNm()` derives NM HQ or base / NM operations or project / NM history or link / unclassified from the location text. Every call, its rule and its evidence are in `data/derived/nm_connection_review.json` for review.
+- **Funding NM.** `is_new_mexico` mixes HQ with operations and history, so it is not used for labels. The 18 flagged rows use the reviewed classification in `data/nm_classification.json`: **NM-based, 8 startups / 9 rounds** (UbiQD, Space Kinetic, Bandelier Technologies, Daisy Genomics in two rounds including Armonica Technologies, Nob Hill Therapeutics, Breezy Med, X-Bow Systems, Apaluma) and **NM-connected, not NM-based, 8 startups / 9 rounds** with a recorded reason each (Qunnect, Carbogenics, Circular Genomics in two rounds, Photon Queue, Mesa Quantum, XGS Energy, Pacific Fusion, Castelion). They are on `/funding-nm/`, grouped by startup. `scripts/validate.mjs` and the tests enforce these counts. A rule (`classifyNm()`) cross-checks every row; the 3 other rows that mention New Mexico show as "NM mention, not reviewed". Everything is written out in `data/derived/nm_connection_review.json`.
 - **Sources.** Private tracker links were redacted from the bundle. Rows that rest on them show "Primary public source still needed". No replacement URL is invented.
 - **Caveats travel.** Row caveats, attribution qualifiers and conflicts appear on every detail page.
 
@@ -64,7 +64,7 @@ coverage/             coverage and methodology notes from the research run
 scripts/              validate.mjs, derive.ts, check-links.mjs, screenshots.mjs
 src/lib/              typed loader (data.ts), rules (rules.ts), review builders
 src/pages/            routes: /, /funds/, /funds/[slug]/, /startups/, /startups/[slug]/,
-                      /meetings/, /meetings/[slug]/, /angel/, /methodology/, /search/
+                      /funding-nm/, /meetings/, /meetings/[slug]/, /angel/, /methodology/, /search/
 src/scripts/site.ts   the only client JS: filters, sort, copy citation, search
 tests/                vitest suites
 DATA_DICTIONARY.md    every field

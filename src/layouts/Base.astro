@@ -12,8 +12,8 @@ interface Props { title: string; description?: string; nav?: string }
 const { title, description = 'Independent tracker of New Mexico State Investment Council venture fund commitments, a verified sample of startup rounds, SIC meeting records, and the official NM Angel Investment Tax Credit list.', nav = '' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const links = [
-  ['', 'Overview'], ['funds/', 'Funds'], ['startups/', 'Startups'], ['meetings/', 'Meetings'],
-  ['angel/', 'Angel tax credit'], ['methodology/', 'Sources & method'],
+  ['', 'Overview'], ['funds/', 'Funds'], ['startups/', 'Startups'], ['funding-nm/', 'Funding NM'], ['meetings/', 'Meetings'],
+  ['angel/', 'Angel list'], ['methodology/', 'Method'],
 ];
 const fullTitle = title === 'NMSIC Funding' ? 'NMSIC Funding: New Mexico SIC venture commitments, tracked with sources' : `${title} · NMSIC Funding`;
 ---
