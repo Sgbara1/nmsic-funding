@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { angelViews, stats, watermark } from '../lib/data';
+import { MONEY } from '../lib/rules';
+const base = import.meta.env.BASE_URL;
+const w = watermark.angel_tax_credit;
+const src = angelViews[0];
+---
+<Base title="Angel Investment Tax Credit list" nav="angel/" description={`The official New Mexico Angel Investment Tax Credit qualified business list: ${stats.angelRows} rows, ${stats.angelBusinesses} businesses, exactly as published.`}>
+  <p class="eyebrow">NM Taxation and Revenue Department · official list</p>
+  <h1>{stats.angelBusinesses} qualified businesses, <span class="a">exactly as published.</span></h1>
+  <p class="lede">New Mexico’s Angel Investment Tax Credit is a state tax program, separate from the SIC. The state publishes which businesses qualify. It does not publish credit or investment amounts, so this page shows none.</p>
+  <div class="grid-3" style="margin-top:24px">
+    <div class="card"><span class="chip m-angel">{MONEY.angelCredit.label}</span><p style="margin:10px 0 0"><span class="undisclosed">Not published</span></p></div>
+    <div class="card"><span class="chip m-angel">{MONEY.angelInvestment.label}</span><p style="margin:10px 0 0"><span class="undisclosed">Not published</span></p></div>
+    <div class="card"><span class="label mono" style="font-size:11.5px;letter-spacing:.14em;color:var(--navy)">AS OF</span><p style="margin:8px 0 0">{w.as_of}. Retrieved {src.retrieved}.</p></div>
+  </div>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">The list</h2>
+    <p class="sub">{stats.angelRows} rows for {stats.angelBusinesses} businesses; two businesses appear in both 2025 and 2026. Published columns only: {src.columns_as_published.join(', ')}. Addresses and phone numbers are the state’s, unchanged.</p>
+    <div class="table-wrap stack" style="margin-top:14px">
+      <table>
+        <caption>Source: <a class="ext" href={w.source_url} rel="noopener noreferrer">{src.source_title}</a>, from the TRD <a class="ext" href={w.source_page} rel="noopener noreferrer">Forms &amp; Publications</a> folder Tax Credits (TC) / Angel Investment.</caption>
+        <thead><tr><th scope="col">Year approved</th><th scope="col">Qualified business name</th><th scope="col">Address</th><th scope="col">Phone number</th><th scope="col">SIC sample overlap</th></tr></thead>
+        <tbody>
+          {angelViews.map((a) => (
+            <tr>
+              <td class="num">{a.year_approved}</td>
+              <td data-label="Qualified business name"><strong>{a.qualified_business_name_as_published}</strong></td>
+              <td data-label="Address">{a.address_as_published ?? <span class="blank">Not published</span>}</td>
+              <td class="num" data-label="Phone number">{a.phone_number_as_published ?? <span class="blank">Not published</span>}</td>
+              <td data-label="SIC sample overlap">{a.roundSlug ? <a href={`${base}startups/${a.roundSlug}/`}>Yes: Breezy Med round</a> : <span class="blank">None found</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid-2">
+      <div class="callout" style="margin:0"><span class="label">One overlap with the SIC sample</span><p>{angelViews.find((a) => a.roundSlug)?.sic_overlap_note}</p></div>
+      <div class="callout missing" style="margin:0"><span class="label">? Not published by the state</span><p>{w.not_published.join('; ')}.</p></div>
+    </div>
+    <div class="callout"><span class="label">Kept off this list on purpose</span><p>Six provisional records from news and secondary sources are held in a separate history file. They are not the official list and are never shown here as current qualified businesses.</p></div>
+  </section>
+</Base>

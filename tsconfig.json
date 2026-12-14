@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": { "resolveJsonModule": true, "noUncheckedIndexedAccess": false },
+  "include": [".astro/types.d.ts", "src", "tests", "scripts/*.ts"],
+  "exclude": ["dist", "node_modules"]
+}

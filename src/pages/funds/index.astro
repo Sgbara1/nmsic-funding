@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chips from '../../components/Chips.astro';
+import { fundViews, stats } from '../../lib/data';
+import { usd, slugify, MONEY } from '../../lib/rules';
+const base = import.meta.env.BASE_URL;
+const years = [...new Set(fundViews.map((f) => f.commitment_year).filter(Boolean))].sort();
+const firms = [...new Set(fundViews.map((f) => f.firm))].sort((a, b) => a.localeCompare(b));
+const norm = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+---
+<Base title="Funds" nav="funds/" description={`${stats.funds} SIC venture fund commitments, ${usd(stats.fundsTotalUsd)} quantified, with source, program, caveats and conflicts.`}>
+  <p class="eyebrow">{MONEY.commitment.label}</p>
+  <h1>{stats.funds} venture fund commitments, <span class="a">{usd(stats.fundsTotalUsd)} quantified.</span></h1>
+  <p class="lede">Each row is money the State Investment Council committed to a venture fund. It is not money that reached any one startup. {stats.funds - stats.fundsQuantified} commitments have no stated amount and sit outside the total.</p>
+  <div class="rule-band">
+    <span class="chip m-commitment">SIC → fund</span>
+    <span><strong>Program:</strong> {stats.funds - stats.fundsProgramNull} rows are labelled NM Strategic Venture Capital Program; {stats.fundsProgramNull} later additions show “Not stated” because the source does not say.</span>
+    <span><strong>HQ label:</strong> {stats.fundsNm} NM, {stats.fundsNational} National, as recorded.</span>
+  </div>
+
+  <section data-filter-root data-noun="funds" style="margin-top:28px">
+    <form class="filters" aria-label="Filter funds">
+      <label class="wide">Search<input type="search" data-filter="q" placeholder="Fund, firm, focus, caveat" /></label>
+      <label>Year<select data-filter="year" data-label="Year"><option value="">All years</option>{years.map((y) => <option>{y}</option>)}</select></label>
+      <label>Firm<select data-filter="firm" data-label="Firm"><option value="">All firms</option>{firms.map((f) => <option value={slugify(f)}>{f}</option>)}</select></label>
+      <label>HQ label<select data-filter="hq" data-label="HQ"><option value="">NM and National</option><option value="nm">NM</option><option value="national">National</option></select></label>
+      <label>Program<select data-filter="program" data-label="Program"><option value="">Any</option><option value="svcp">Strategic VC Program</option><option value="none">Not stated</option></select></label>
+      <label class="check"><input type="checkbox" data-filter="conflict" data-label="Has a conflict" />Has a conflict</label>
+      <label class="check"><input type="checkbox" data-filter="blank" data-label="Amount not stated" />Amount not stated</label>
+      <label class="check"><input type="checkbox" data-filter="missing" data-label="Needs public source" />Needs public source</label>
+    </form>
+    <div class="result-bar"><span class="count" data-count aria-live="polite">{fundViews.length} funds</span><span data-chips></span></div>
+    <div class="table-wrap stack">
+      <table data-filter-table>
+        <caption>SIC commitments to venture funds. Blank means not stated, never zero. Source: data/funds.json.</caption>
+        <thead><tr>
+          <th scope="col"><button class="sort" type="button">Fund and firm</button></th>
+          <th scope="col" class="r" data-type="num"><button class="sort" type="button">SIC commitment</button></th>
+          <th scope="col" data-type="num"><button class="sort" type="button">Date</button></th>
+          <th scope="col">Program · focus</th>
+          <th scope="col">Evidence</th>
+        </tr></thead>
+        <tbody>
+          {fundViews.map((f) => (
+            <tr
+              data-search={norm([f.fund, f.firm, f.domain_focus, f.stage, f.caveats, f.program, f.commitment_date].join(' '))}
+              data-year={String(f.commitment_year ?? '')}
+              data-firm={slugify(f.firm)}
+              data-hq={f.hq_nm_or_national === 'NM' ? 'nm' : 'national'}
+              data-program={f.program ? 'svcp' : 'none'}
+              data-conflict={f.conflict ? '1' : '0'}
+              data-blank={f.sic_commitment_usd == null ? '1' : '0'}
+              data-missing={f.quality === 'missing' ? '1' : '0'}
+            >
+              <td data-sort={f.fund}><a class="name" href={`${base}funds/${f.slug}/`}>{f.fund}</a><span class="meta">{f.firm} · {f.hq_nm_or_national}</span></td>
+              <td class="num r" data-label="SIC commitment" data-sort={f.sic_commitment_usd ?? ''}>{f.sic_commitment_usd != null ? usd(f.sic_commitment_usd) : <span class="blank">Not stated</span>}</td>
+              <td class="num" data-label="Date" data-sort={f.commitment_year ?? ''}>{f.commitment_date ?? 'Not recorded'}</td>
+              <td data-label="Program · focus">{f.program ? 'Strategic VC Program' : <span class="blank">Program not stated</span>}<span class="meta">{f.domain_focus}{f.stage ? ` · ${f.stage}` : ''}</span></td>
+              <td data-label="Evidence"><div class="chips"><Chips quality={f.quality} conflict={f.conflict} blank={f.sic_commitment_usd == null} /></div></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="empty" data-empty>No funds match these filters. Clear a filter, or search a firm name instead of a fund number.</p>
+  </section>
+</Base>

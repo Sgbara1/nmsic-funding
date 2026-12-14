@@ -1,0 +1,9 @@
+---
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<div class="cite">
+  <button class="btn ghost small" type="button" data-cite={text} hidden>Copy citation</button>
+  <output aria-live="polite"></output>
+</div>
+<details class="data-table"><summary>Citation text</summary><p class="url">{text}</p></details>

@@ -1,0 +1,9 @@
+---
+import { isPrivateRef } from '../lib/rules';
+interface Props { url: string | null | undefined; label?: string }
+const { url, label = 'Source' } = Astro.props;
+const missing = isPrivateRef(url);
+---
+{missing
+  ? <span class="chip e-missing" title="The only reference is a private working file. A primary public source still needs to be attached.">Primary public source still needed</span>
+  : <a class="ext" href={url!} rel="noopener noreferrer">{label}</a>}

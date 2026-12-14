@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Search" nav="search/" description="Search funds, firms, startups, investors as recorded, meetings, line items and Angel businesses.">
+  <div data-search-root data-index={`${base}search-index.json`}>
+    <p class="eyebrow">Search</p>
+    <h1>Find a fund, startup, <span class="a">meeting or business.</span></h1>
+    <form class="filters" role="search" style="margin-top:22px">
+      <label class="wide">Search<input name="q" type="search" placeholder="Antler, Breezy Med, Greenoaks, Eden" autocomplete="off" autofocus /></label>
+      <label>Type<select name="kind"><option value="">Everything</option><option>Fund</option><option>Startup round</option><option>Meeting</option><option>Line item</option><option>Angel business</option></select></label>
+    </form>
+    <p class="sub" data-status aria-live="polite">Search needs JavaScript. Without it, browse <a href={`${base}funds/`}>Funds</a>, <a href={`${base}startups/`}>Startups</a> and <a href={`${base}meetings/`}>Meetings</a>.</p>
+    <ul class="ledger" data-results style="margin-top:14px"></ul>
+  </div>
+</Base>
