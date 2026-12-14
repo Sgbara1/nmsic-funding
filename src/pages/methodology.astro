@@ -63,7 +63,7 @@ const repo = 'https://github.com/Sgbara1/nmsic-funding/blob/main/';
           <tr>
             <td><strong>{s.source}</strong>{s.row_type !== 'source' && <><br /><span class="chip e-conflict">Verification note</span></>}</td>
             <td data-label="Covers">{priv ? 'Private working file used to assemble the tracker. Not a public citation; rows resting on it are flagged as needing a primary public source.' : s.what_it_covers}</td>
-            <td data-label="Reference">{/^https?:/.test(s.url_or_reference) && !/redacted/.test(s.url_or_reference) ? <a class="ext url" href={s.url_or_reference} rel="noopener noreferrer">{s.url_or_reference}</a> : priv ? <span class="chip e-missing">Not public</span> : <span class="blank">{s.url_or_reference}</span>}</td>
+            <td data-label="Reference">{/^https?:/.test(s.url_or_reference) && !/redacted/.test(s.url_or_reference) ? <a class="ext url" href={s.url_or_reference} rel="noopener noreferrer">{s.url_or_reference}</a> : priv ? <span class="chip e-missing">Not public</span> : /^local file/i.test(s.url_or_reference) ? <span class="blank">{(s.url_or_reference.match(/\(([^)]*'[^']*'[^)]*)\)/)?.[1] ?? 'Document title not recorded')} (local research copy; see the public copy under SIC releases below)</span> : <span class="blank">{s.url_or_reference}</span>}</td>
           </tr>
         );
       })}</tbody>
