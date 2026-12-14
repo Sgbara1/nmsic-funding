@@ -61,3 +61,5 @@ tr:nth-child(even) td{background:var(--paper)}
 footer{border-top:8px solid var(--slate);padding-top:22px;padding-bottom:42px;font-size:14px}
 .empty{background:var(--white);border:1px dashed var(--steel);padding:28px}
 @media(max-width:640px){.bar{grid-template-columns:46px 1fr}.bar span:last-child{grid-column:2}table{min-width:680px}.site-header{padding-top:28px}}
+.startup-group{margin:22px 0 30px}
+.startup-group h4{color:var(--slate);font-size:21px;margin:0 0 8px}

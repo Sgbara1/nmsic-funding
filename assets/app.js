@@ -6,10 +6,10 @@ const short=v=>v>=1e9?'$'+(v/1e9).toFixed(4).replace(/0+$/,'').replace(/\.$/,'')
 const arr=v=>Array.isArray(v)?v.filter(Boolean):v?[v]:[];
 const link=(u,t='Source')=>/^https?:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:(u?'<span class="tag warn">Primary public source still needed</span>':'—');
 const has=(o,q)=>!q||JSON.stringify(o).toLowerCase().includes(q.toLowerCase());
-const views=[['overview','Overview'],['funds','Funds'],['startups','Startups'],['meetings','Meetings'],['angel','Angel Tax Credit'],['sources','Sources & methodology']];
+const views=[['overview','Overview'],['funds','Funds'],['startups','Startups'],['funding-nm','Funding NM'],['meetings','Meetings'],['angel','Angel Tax Credit'],['sources','Sources & methodology']];
 let D={};
 async function load(){
-  const names=['funds','rounds','meetings_index','commitments_from_meetings','document_inventory_2024_2026','realfile_archive_inventory','angel_tax_credit','sic_press_releases','sources','watermark'];
+  const names=['funds','rounds','meetings_index','commitments_from_meetings','document_inventory_2024_2026','realfile_archive_inventory','angel_tax_credit','sic_press_releases','sources','watermark','nm_classification'];
   const vals=await Promise.all(names.map(async n=>{const r=await fetch(`data/${n}.json`);if(!r.ok)throw new Error(n+' '+r.status);return r.json()}));
   names.forEach((n,i)=>D[n]=vals[i]);
   $('#asof').textContent=`Data as of ${D.watermark.last_checked} · ${D.funds.length} fund commitments · ${D.rounds.length} verified-sample rounds · ${D.document_inventory_2024_2026.documents_total} inventoried 2024–2026 documents`;
@@ -48,6 +48,36 @@ function startups(q){
     $('#count').textContent=`${rows.length} of ${D.rounds.length} rounds · NM flag mixes HQ, operations, projects, and history — read each row`;
     $('#results').innerHTML=rows.length?`<div class="tablewrap"><table><thead><tr><th>Startup</th><th>Round total (all investors)</th><th>SIC-backed fund attribution</th><th>Investors recorded</th><th>Direct SIC</th><th>Source</th></tr></thead><tbody>${rows.map(r=>`<tr><td><strong>${esc(r.startup)}</strong><br><span class="small">${esc(r.hq_nm_presence||r.hq||r.nm_presence||'')}</span><br>${r.is_new_mexico?'<span class="tag">NM connection flagged</span>':''}${r.caveats?`<div class="caveat">${esc(r.caveats)}</div>`:''}</td><td><span class="money">${money(r.round_amount_usd)}</span><br>${esc(r.round_date||'')} ${esc(r.round_type||'')}</td><td>${arr(r.sic_backed_funds).map(esc).join('<br>')||esc(r.investor_attribution_raw||'—')}</td><td>${[...arr(r.lead_investors),...arr(r.other_investors)].map(esc).join('<br>')||'Not systematically recorded'}</td><td>Not disclosed — SIC is an LP in the fund</td><td>${link(r.press_release_url)}<br><span class="small">${esc(r.source_type||'')}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No rounds match.</p>'});
 }
+function fundingNM(q){
+  const C=D.nm_classification, byKey=new Map(D.rounds.map(r=>[r.dedupe_key,r]));
+  const norm=v=>String(v||'').toLowerCase().replace('tramway venture partners','tramway ventures').trim();
+  const otherNamed=r=>{const sic=new Set(arr(r.sic_backed_funds).map(norm));
+    return [...arr(r.lead_investors).map(n=>[n,'lead, as recorded']),...arr(r.other_investors).map(n=>[n,'named in data'])]
+      .filter(([n])=>!sic.has(norm(n)));};
+  const roundHtml=r=>`<tr>
+    <td><strong>${esc(r.startup)}</strong><br>${esc(r.round_date||'Date not recorded exactly')}<br>${esc(r.round_type||'')}<div class="small">${esc(r.hq_nm_presence||r.hq||r.nm_presence||'')}</div>${r.caveats?`<div class="caveat">${esc(r.caveats)}</div>`:''}</td>
+    <td><span class="money">${money(r.round_amount_usd)}</span><br><span class="small">Round total, all investors — not SIC money</span></td>
+    <td>${arr(r.sic_backed_funds).length?arr(r.sic_backed_funds).map(esc).join('<br>'):'None confirmed in data'}${r.investor_attribution_raw?`<div class="small">${esc(r.investor_attribution_raw)}</div>`:''}</td>
+    <td>${otherNamed(r).length?otherNamed(r).map(([n,t])=>`${esc(n)} <span class="small">(${esc(t)})</span>`).join('<br>'):'No other investors named in the data for this row'}</td>
+    <td>Not disclosed — SIC is an LP in the fund</td>
+    <td>${link(r.press_release_url)}<br><span class="small">${esc(r.source_type||'')}</span></td></tr>`;
+  const groupHtml=(g,connected)=>g.map(item=>{
+    const rounds=item.dedupe_keys.map(k=>byKey.get(k)).filter(Boolean);
+    return `<section class="startup-group"><h4>${esc(item.startup)} <span class="tag">${rounds.length} round${rounds.length===1?'':'s'}</span></h4>
+    ${item.note?`<p class="small">${esc(item.note)}</p>`:''}
+    ${connected&&item.reason?`<p><strong>Why it is in the NM-connected section:</strong> ${esc(item.reason)}</p>`:''}
+    <div class="tablewrap"><table><thead><tr><th>Round as recorded</th><th>Round total (all investors)</th><th>SIC-backed VC firm attribution in data</th><th>Other named investors in data</th><th>Direct SIC</th><th>Source</th></tr></thead><tbody>${rounds.map(roundHtml).join('')}</tbody></table></div></section>`;}).join('');
+  const n=g=>g.reduce((a,x)=>a+x.dedupe_keys.length,0);
+  $('#app').innerHTML=`<h2>Funding NM</h2>
+  <p class="intro">The New Mexico rows in the verified startup-round sample, split honestly. <strong>${C.nm_based.length} NM-based startups in ${n(C.nm_based)} rounds</strong> are the primary list. A separate <strong>${C.nm_connected.length} NM-connected startups in ${n(C.nm_connected)} rounds</strong> are not counted as NM-based. Together that is all ${n(C.nm_based)+n(C.nm_connected)} rows flagged <code>is_new_mexico</code> in the data.</p>
+  <div class="callout"><strong>Round totals are all-investor totals, not SIC money.</strong> Direct SIC money per startup is not disclosed for every row here. SIC-backed firm attribution is shown exactly as recorded, with its caveats: fund-vintage attribution is often not public, a historic investor is not necessarily a participant in that round, and Qunnect has no confirmed SIC-backed fund in the data. Investor lists are only the investors named in the data, which does not systematically record other investors for the older tracker rows.</div>
+  <p class="small">${esc(C.basis)} Classification reviewed ${esc(C.reviewed)}; it lives in <code>data/nm_classification.json</code> and does not edit source facts in <code>data/rounds.json</code>.</p>
+  <h3>NM-based startups — ${C.nm_based.length} startups, ${n(C.nm_based)} rounds</h3>${groupHtml(C.nm_based,false)}
+  <h3>NM-connected, not NM-based — ${C.nm_connected.length} startups, ${n(C.nm_connected)} rounds</h3>
+  <p class="intro">Kept separate so operations, projects, grants, expansions, and history are never presented as a New Mexico headquarters. Each startup states why it is here, from the recorded row.</p>
+  ${groupHtml(C.nm_connected,true)}`;
+}
+
 function meetings(q){
   $('#app').innerHTML=`<h2>Meetings</h2><p class="intro">${D.meetings_index.length} entries (${D.meetings_index.filter(m=>m.relevant).length} relevant), ${D.commitments_from_meetings.length} commitment line items, and ${D.document_inventory_2024_2026.documents_total} exact 2024–2026 document titles. This is not all meeting notes: most PDF links, older folders, June–November 2026 minutes, and PEIAC remain gaps.</p>`+controls(q,`<label>Show<select id="kind"><option value="entries">Meeting entries</option><option value="lines">Commitment line items</option><option value="docs">2024–2026 document titles</option></select></label>`);
   wire(()=>{const q=$('#filter-q').value,k=$('#kind').value;let html='',n=0;
@@ -70,7 +100,7 @@ function sources(){
 function render(){
   const {view,q}=route();
   $('#tabs').innerHTML=views.map(([id,label])=>`<a href="#view=${id}" ${id===view?'aria-current="page"':''}>${label}</a>`).join('');
-  if(view==='funds')funds(q);else if(view==='startups')startups(q);else if(view==='meetings')meetings(q);else if(view==='angel')angel(q);
+  if(view==='funds')funds(q);else if(view==='startups')startups(q);else if(view==='funding-nm')fundingNM(q);else if(view==='meetings')meetings(q);else if(view==='angel')angel(q);
   else $('#app').innerHTML=view==='sources'?sources():overview()+(q?`<h3>Search: ${esc(q)}</h3><p>${['funds','startups','meetings','angel'].map(v=>`<button data-go="${v}">${v}</button>`).join(' ')}</p>`:'');
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go,q));
 }

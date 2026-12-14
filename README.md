@@ -12,7 +12,14 @@ Private tracker spreadsheet URLs, internal IDs, and local paths were redacted. O
 
 Dependency-light static site (HTML, CSS, vanilla JavaScript) reading the canonical JSON in `data/` at runtime. No database, login, analytics, or runtime API. Colors are sampled from sic.state.nm.us on Dec 14, 2026 (#2F3E4A, #5B95C6, #09417F, #1C619B, #879FC0, #B1C0D6, #A6CADF, #FFFFFF, #FFFDF8, #000000); no official NMSIC palette is published. Independent tracker, not an official SIC or State of New Mexico site.
 
-Views: Overview, Funds, Startups, Meetings (entries, commitment line items, 123 document titles), Angel Tax Credit, Sources & methodology.
+Views: Overview, Funds, Startups, Funding NM, Meetings (entries, commitment line items, 123 document titles), Angel Tax Credit, Sources & methodology.
+
+Funding NM groups exactly the 18 `is_new_mexico` rounds by startup, using the reviewed classification in `data/nm_classification.json` (source facts in `data/rounds.json` are unchanged; counts are enforced by `scripts/validate.mjs`):
+
+- **NM-based: 8 startups, 9 rounds** — UbiQD (Los Alamos), Space Kinetic (Albuquerque), Bandelier Technologies (Santa Fe), Daisy Genomics as one startup in two rounds including Armonica Technologies (now Daisy Genomics), Nob Hill Therapeutics, Breezy Med (formerly Build With Robots), X-Bow Systems, Apaluma.
+- **NM-connected, not NM-based: 8 startups, 9 rounds**, in a separate section with the recorded reason for each — Qunnect (Brooklyn), Carbogenics (Edinburgh), Circular Genomics in two rounds (Albuquerque in 2024, San Diego in December 2025), Photon Queue (Champaign), Mesa Quantum (Boulder), XGS Energy (Palo Alto), Pacific Fusion (Fremont), Castelion (Torrance).
+
+Round totals there are labelled all-investor totals, not SIC money; direct SIC money is not disclosed for every row. Qunnect has no confirmed SIC-backed fund in the data, and Tramway Ventures is a historic investor not named in Circular Genomics' December 2025 release. Colors above are sampled from sic.state.nm.us, not an official NMSIC palette.
 
 Run locally:
 
