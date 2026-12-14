@@ -1,0 +1,80 @@
+[
+  {
+    "source": "SIC Council meeting materials (primary reference for newer commitments)",
+    "url_or_reference": "https://www.sic.state.nm.us/council-committees/meeting-materials/",
+    "what_it_covers": "SIC Council agendas, minutes, and investment memos. Oct 27, 2026 packet (agenda item 3.e, staff memo p.172): Lightspeed AI Renaissance Fund I $100M + co-investment vehicle $20M approved; memo confirms $160M prior Lightspeed commitments ($60M in 2022 + $100M in 2025).",
+    "row_type": "source"
+  },
+  {
+    "source": "SIC press release, Jan 8, 2025",
+    "url_or_reference": "Local file: [local research folder]/SIC_VC_Investments_2023_2024_PR.pdf (SIC, 'New Mexico State Investment Council Marks Record-Setting Year of Support for New Mexico Entrepreneurs')",
+    "what_it_covers": "$416.5M committed in 2024 to 12 venture funds (record); $350M+ in 2023 across 10 commitments; $774M across 20+ VC funds since Nov 2022. Full commitment table Nov 2022-Nov 2024. Program: NMPEIP, up to 11% of the ~$10B Severance Tax Permanent Fund; SIC manages ~$59B.",
+    "row_type": "source"
+  },
+  {
+    "source": "SIC Strategic Venture Capital Program Annual Report, Dec 2025",
+    "url_or_reference": "https://www.edd.newmexico.gov/wp-content/uploads/2026/05/SVCP-Annual-Report-2025.pdf",
+    "what_it_covers": "Official commitment table Feb 2021-Nov 2025; $1.8B committed over past three years to 30+ top VCs; portfolio highlights incl. Pacific Fusion ($1B NM campus), XGS Energy ($1.2B), Castelion/Project Ranger.",
+    "row_type": "source"
+  },
+  {
+    "source": "Original commitment tracker (maintained by UP.Abundance)",
+    "url_or_reference": "[private tracker spreadsheet URL redacted]",
+    "what_it_covers": "49 commitments Feb 2021-May 2026, total $2,052,500,000. READ-ONLY for Solomon (owned by [email redacted]); this tracker is a copy with new tabs added.",
+    "row_type": "source"
+  },
+  {
+    "source": "NM Capital Continuum (BioScience Center, updated 5/2026)",
+    "url_or_reference": "Local file: [local research folder]/NM_Capital_Continuum.pdf — from Sandra Hirschberg, NM Startup Alliance ([email redacted]), email 'capital for NM', Nov 5, 2026",
+    "what_it_covers": "Context only: NM capital sources guide; lists SIC-backed funds and other NM investors. Not a source of commitment amounts.",
+    "row_type": "source"
+  },
+  {
+    "source": "Connect Money, Sep 8, 2025",
+    "url_or_reference": "https://www.connectmoney.com/stories/new-mexico-sic-expands-alternatives-with-over-2b-in-new-allocations/",
+    "what_it_covers": "Aug 2025 SIC approvals: Menlo Ventures $90M across three funds; TCG Crossover $50M; DCVC $15M top-up; $300M to two Lowercarbon funds; $100M 8VC Offset Fund I; $100M across five Lightspeed vehicles.",
+    "row_type": "source"
+  },
+  {
+    "source": "Albuquerque Journal, Oct 30, 2026",
+    "url_or_reference": "Albuquerque Journal, 'State Investment Council invests $120 million in Lightspeed, despite activists' objections' (Tilly Robinson)",
+    "what_it_covers": "SIC approved $1.07B in new investments Oct 27, 2026, incl. $120M Lightspeed ($100M AI Renaissance Fund + $20M co-investment). SIC previously invested in nine Lightspeed funds, $160M active.",
+    "row_type": "source"
+  },
+  {
+    "source": "Dakota — Consultant Led VC Allocations Q4 2025",
+    "url_or_reference": "https://www.dakota.com/resources/blog/consultant-led-venture-capital-allocations-from-q4-2025",
+    "what_it_covers": "Mercer-guided NMSIC $270M in Q4 2025: Greenoaks SMA, Lux Ventures IX, Cure Ventures Fund II, Frist Cressey Ventures Fund IV, Scout Ventures Fund V, Morpheus Ventures III, Acequia Capital Origin SP I, Anzu Industrial Capital Partners III. Amounts for Greenoaks SMA and Cure Ventures Fund II not stated.",
+    "row_type": "source"
+  },
+  {
+    "source": "PitchBook fund profiles",
+    "url_or_reference": "https://pitchbook.com (paywalled)",
+    "what_it_covers": "LP listings confirming NMSIC as a limited partner in Menlo Ventures XVII, Menlo Inflection IV, Menlo Ventures Select I, Crosslink Crossover Fund VIII and IX, Greenoaks 6, DCVC VII, Outlander 3 Magellan. Amounts not shown.",
+    "row_type": "source"
+  },
+  {
+    "source": "VERIFICATION NOTE — Antler US New Mexico",
+    "url_or_reference": "SIC press release Jan 8, 2025 vs SVCP Annual Report Dec 2025 / tracker",
+    "what_it_covers": "PR lists Oct 2024 Antler US New Mexico $15M; tracker and annual report list Jun 2025 Antler U.S. New Mexico $65M and no Oct 2024 $15M entry. Unresolved whether the $15M was superseded/folded into the $65M or is a separate commitment. Only $65M is counted in the VC Firms tab.",
+    "row_type": "verification_or_gap_note"
+  },
+  {
+    "source": "VERIFICATION NOTE — amount discrepancies (PR vs tracker/annual report)",
+    "url_or_reference": "SIC press release Jan 8, 2025 vs SVCP Annual Report Dec 2025 / tracker",
+    "what_it_covers": "J2 Ventures Argonne: PR $14.5M vs tracker $15M (tab uses $15M). Builders VC Fund III: PR $62M vs tracker $60M (tab uses $60M). Tramway Ventures: PR 'Ventures III' vs tracker 'Ventures II' (tab uses II). Frontier Fund I Alpha (PR) = America's Frontier Fund (tracker) — same $50M Nov 2022 commitment, not separate.",
+    "row_type": "verification_or_gap_note"
+  },
+  {
+    "source": "VERIFICATION NOTE — funds/amounts not in the tracker",
+    "url_or_reference": "Connect Money Sep 8, 2025; Dakota Q4 2025; SIC Oct 27, 2026 meeting materials",
+    "what_it_covers": "Menlo Ventures $90M (3 funds), TCG Crossover $50M, DCVC $15M top-up (Aug 2025) and Lightspeed 2022 $60M + Lightspeed AI Renaissance $120M (Oct 2026) are NOT in the UP.Abundance tracker; added to the VC Firms tab from the cited sources. Greenoaks SMA and Cure Ventures Fund II amounts are unverified — rows left blank.",
+    "row_type": "verification_or_gap_note"
+  },
+  {
+    "source": "GAP — portfolio coverage",
+    "url_or_reference": "See Startups tab",
+    "what_it_covers": "Startup rounds are limited to those with a published press release 2021-2026. Some funds (notably the largest national funds: Khosla, Lux, Lightspeed, 8VC, Menlo, TCG, Greenoaks) have hundreds of portfolio companies; only a subset with press releases is captured. See the Startups tab for per-fund coverage notes.",
+    "row_type": "verification_or_gap_note"
+  }
+]

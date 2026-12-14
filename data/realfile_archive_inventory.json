@@ -1,0 +1,105 @@
+{
+  "source": "https://www.sic.state.nm.us/council-committees/meeting-materials/",
+  "inventoried_live_browser": "2026-12-14",
+  "api_attempt_2026_12_14": {
+    "account_guid": "7c4d03015a164367930068bfbb95f6a0",
+    "root_folder_id_from_site_wp_api": "8be2922a-b52b-4897-83f4-2d8a6b5a4b56",
+    "widget_id_from_site_wp_api": "709d9eb6-9e87-4d2e-a163-9532fe66e3a4",
+    "note": "IDs read from the site's public WordPress API page content differ slightly from the live-browser transcription handed off; site values recorded here.",
+    "listing_endpoint": "not documented and not discovered; a small number of ordinary public GET attempts to plausible listing paths on api.realfile.rtsclients.com returned 404 (no 403/429, no credentials, no access-control bypass, no further probing)",
+    "blocker": "RealFile listing does not expose document URLs in text; Open File is javascript:void(0) and the real PDF GUID appears only after opening in the live browser. Per-document census therefore requires live-browser opening folder by folder, or the widget's listing endpoint from browser network inspection."
+  },
+  "folders_total_incl_root": 92,
+  "folder_tree": {
+    "root": "Meeting Materials, Minutes & Agendas",
+    "State Investment Council": {
+      "Agendas": "2013-2026 (14 folders)",
+      "Meeting Materials (packets)": "2014-2026 (13)",
+      "Minutes": "2013-2026 (14) plus Archived Minutes 2012-2003 (File 10 - 2012, 2003-2011)"
+    },
+    "Council Investment Committee": "agendas only, 2015-2026 (12)",
+    "Governance Committee": [
+      2026,
+      2025,
+      2024,
+      2018,
+      2017,
+      2016,
+      2015
+    ],
+    "Audit Committee": "2015-2026 (12)",
+    "Private Equity Investment Advisory Committee": "mentioned in page prose; no folder exposed in live listing"
+  },
+  "verified_document_counts": {
+    "SIC Agendas 2026": 11,
+    "SIC Agendas 2025": 12,
+    "SIC Packets 2026": 10,
+    "SIC Packets 2025": 10,
+    "SIC Minutes 2026": 5,
+    "SIC Minutes 2025": 11,
+    "SIC Minutes 2024": 11,
+    "Council Investment Committee 2026": 10,
+    "Audit 2026": 3,
+    "Governance 2026": 5,
+    "SIC Agendas 2024": 11,
+    "SIC Packets 2024": 10,
+    "Council Investment Committee 2025": 12,
+    "Council Investment Committee 2024": 10
+  },
+  "minutes_2026_dates": [
+    "2026-01-27",
+    "2026-02-24",
+    "2026-03-24",
+    "2026-04-28",
+    "2026-05-26"
+  ],
+  "gaps": [
+    "No SIC minutes for Jun-Nov 2026 in archive as of Dec 14, 2026; no December 2026 documents",
+    "PEIAC: no folder exposed despite prose mention",
+    "2024-2026 titles captured for the 12 SIC/CIC folders inventoried; most per-document PDF GUID URLs and older/Audit/Governance folder titles not yet captured; not a full archive census"
+  ],
+  "opened_primary_documents": [
+    {
+      "date": "2026-11-24",
+      "body": "State Investment Council",
+      "type": "agenda",
+      "url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/f2ac6ed4-ef05-4a24-bbd4-05545f7ae88f/_11.24.26%20SIC%20Final%20Agenda.pdf",
+      "extract": "Agenda vote items (proposed, not minutes-confirmed): Greenoaks 7 $100MM re-up; Alpine X $100MM; HIG Infra II $150MM + $165MM co-invest; NM SVCP Annual Review & Q2 26 PMR."
+    },
+    {
+      "date": "2026-11-17",
+      "body": "Investment Committee",
+      "type": "agenda",
+      "url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/40966c09-6639-47e7-a8f3-2e8f1be5ab5a/11-%20Investment%20Committee%20Agenda%20Nov%2017%202026pdf",
+      "extract": "CIC recommendations/proposals: Greenoaks 7 $100MM, Alpine X $100MM, HIG Infra II $150MM/$165MM; not Council approvals."
+    },
+    {
+      "date": "2026-10-20",
+      "body": "Investment Committee",
+      "type": "agenda",
+      "url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/86901400-d0a1-4484-b572-18a171bba573/10%20-%20Investment%20Committee%20Agenda%20October%2020,%202026.pdf",
+      "extract": "Agenda items: Advent Mid-Market $100MM; Lightspeed AI Renaissance $100MM + $20MM co-invest; Arcmont debt $150MM."
+    },
+    {
+      "date": "2025-11-25",
+      "body": "State Investment Council",
+      "type": "agenda",
+      "url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/98dfb7ff-65c1-451b-b22f-c35100c0c562/11.%20SIC%20Agenda%20November%2025,%202025.pdf",
+      "extract": "Agenda vote items (proposed, not minutes-confirmed): SVCP Acequia $15MM new, Frist Cressey IV $40MM, Morpheus III $15MM; Anzu amount not shown, Cure Ventures II $50MM, Lux IX $50MM, Scout V $15MM."
+    },
+    {
+      "date": "2026-05-26",
+      "body": "State Investment Council",
+      "type": "minutes",
+      "url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/c8b28eec-f47f-450d-aeeb-27657e3a1ad7/SIC%20Minutes%2005%20May%2026,%202026.pdf",
+      "extract": "Minutes approvals reconciled; see meetings_index.json. Funds total unchanged."
+    }
+  ],
+  "document_inventory_2024_2026": {
+    "file": "meetings/document_inventory_2024_2026.json",
+    "folders": 12,
+    "documents": 123,
+    "inventoried": "2026-12-14",
+    "pdf_urls": "only files actually opened"
+  }
+}

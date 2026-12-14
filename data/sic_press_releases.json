@@ -1,0 +1,56 @@
+[
+  {
+    "title": "New Mexico State Investment Council Commits $50 million to Climate-Solutions Focused Venture Fund",
+    "date": "2024-03-26",
+    "url": "https://www.sic.state.nm.us/wp-content/uploads/2024/03/PR-DCVC-Fund-Announcement-2024.03.27.pdf",
+    "summary": "SIC approved $50M commitment to DCVC Climate; commitments to NM-targeted VC funds then topped $500M over prior 17 months, part of NM Private Equity Investment Program.",
+    "funds_amounts_mentioned": [
+      "DCVC Climate $50 million"
+    ]
+  },
+  {
+    "title": "New Mexico State Investment Council Marks Record-Setting Year of Support for New Mexico Entrepreneurs (Venture Capital Investments 2023-2024)",
+    "date": "2025-01-08",
+    "url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf",
+    "summary": "$416M in 2024 commitments ($416.5M, 12 venture firms); $774M across more than 20 VC funds since November 2022; NMPEIP statutory goal. Listed on SIC press releases page; URL is a copy found in search.",
+    "funds_amounts_mentioned": [
+      "2024 commitments $416.5 million",
+      "Since Nov 2022 $774 million",
+      "Roadrunner Fund I $50 million",
+      "Lux Ventures VIII $62.5 million",
+      "Playground Ventures II $35 million",
+      "Antler US II $40 million",
+      "Thayer Ventures IV $10 million",
+      "Tramway Ventures III $20 million",
+      "At One Ventures $20 million",
+      "Khosla Ventures VIII $75 million",
+      "Dangerous Ventures I $10 million"
+    ]
+  },
+  {
+    "title": "2025 Strategic Venture Capital Program Annual Report",
+    "date": null,
+    "url": "https://www.sic.state.nm.us/publications-reports/svcp-report-2025/",
+    "summary": "SIC publication page (not a dated press release): SVCP has invested 1.8 billion since 2022 (wording on page).",
+    "funds_amounts_mentioned": [
+      "$1.8 billion since 2022"
+    ]
+  },
+  {
+    "title": "Investing in New Mexico through the Strategic Venture Capital Program (2-pager, updated 2026.09.08)",
+    "date": "2026-09-08",
+    "url": "https://www.sic.state.nm.us/wp-content/uploads/2026/09/Strategic-Venture-Capital-2-Pager-2026-Q2.pdf",
+    "summary": "SIC publication, not press release: 30+ SIC-backed venture firms, $2B committed to 30+ VCs in past three years per document.",
+    "funds_amounts_mentioned": [
+      "$2B to 30+ VCs",
+      "$35M average commitment"
+    ]
+  },
+  {
+    "title": "Press Releases index - New Mexico State Investment Council",
+    "date": null,
+    "url": "https://www.sic.state.nm.us/press-releases/",
+    "summary": "Index checked Dec 14 2026: top venture items are Venture Capital Investments 2023-2024 and Council Commits $50 million to DCVC; no newer venture press release listed above them in fetched text.",
+    "funds_amounts_mentioned": []
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "initial_build_state": "complete_dec14_2026_space_verified",
+  "last_checked": "2026-12-14",
+  "meetings": {
+    "entries": 54,
+    "relevant": 33,
+    "commitment_line_items": 94,
+    "commitment_null_amounts": 9,
+    "archive": "https://www.sic.state.nm.us/council-committees/meeting-materials/",
+    "folders_incl_root": 92,
+    "inventory": "meetings/realfile_archive_inventory.json",
+    "verified_counts": {
+      "SIC Agendas 2026": 11,
+      "SIC Agendas 2025": 12,
+      "Packets 2026": 10,
+      "Packets 2025": 10,
+      "Minutes 2026": 5,
+      "Minutes 2025": 11,
+      "Minutes 2024": 11,
+      "CIC 2026": 10,
+      "Audit 2026": 3,
+      "Governance 2026": 5,
+      "SIC Agendas 2024": 11,
+      "Packets 2024": 10,
+      "CIC 2025": 12,
+      "CIC 2024": 10
+    },
+    "gap": "2024-2026 SIC/CIC titles captured (123); most PDF GUID URLs, older/Audit/Governance titles, and Jun-Nov 2026 minutes still missing; PEIAC no folder. Do not claim all.",
+    "document_inventory_2024_2026": "meetings/document_inventory_2024_2026.json (12 folders, 123 documents)"
+  },
+  "funds": {
+    "commitments": 56,
+    "quantified": 54,
+    "sic_commitment_total_usd": 2387500000
+  },
+  "rounds": {
+    "total": 110,
+    "existing_nov6": 99,
+    "new_dec14": 11,
+    "census": false
+  },
+  "angel_tax_credit": {
+    "state": "official_list_retrieved_live_browser_2026-12-14",
+    "official_rows": 9,
+    "distinct_businesses": 7,
+    "as_of": "2nd Quarter QB 2026 (footer; no specific as-of date published)",
+    "columns": [
+      "Year Approved",
+      "Qualified Business Name",
+      "Address",
+      "Phone Number"
+    ],
+    "source_url": "https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/58c42738-af37-4965-92dc-26ed62c5c6c2/Angel%20Investment%20QB%20Listing%202nd%20Quarter.pdf",
+    "source_page": "https://www.tax.newmexico.gov/forms-publications/",
+    "folder_path": "TRD Public / Tax Credits (TC) / Angel Investment (exactly 2 files Dec 14, 2026; other file TRD-41404 application https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/b40ce45d-bf66-4fd6-8784-27f724fc6269/trd-41404.pdf)",
+    "daily_check": "Live browser folder navigation required: Forms & Publications JS folder links are not in text fetch; expand Tax Credits (TC) / Angel Investment, compare file title/URL/row count/hash.",
+    "extracted_rows_sha256": "2fa83e315155c1f37c29894d9323e5d7ce4a1a4155fd28fb5cc1f3ef5c5d2dda",
+    "overlap": [
+      "Build With Robots, Inc = Breezy Med (formerly Build With Robots) in rounds.json"
+    ],
+    "provisional_history": "angel_tax_credit/angel_provisional_secondary_history.json (6 secondary records, separate, not official list)",
+    "not_published": [
+      "specific as-of date beyond 2nd Quarter QB 2026",
+      "approval month/day",
+      "email/website/contact",
+      "industry",
+      "investment/credit amounts",
+      "removals",
+      "pre-2025 rows in this file"
+    ]
+  },
+  "space_slug": "[internal space slug redacted]"
+}

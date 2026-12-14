@@ -1,0 +1,855 @@
+[
+  {
+    "date": "2022-11",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "Roadrunner Fund I",
+    "amount_usd": 50000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2022-11",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "Crosslink Ventures X/Endeavor",
+    "amount_usd": 35000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2023-01-24",
+    "body": "State Investment Council",
+    "meeting_type": "minutes",
+    "fund": "Bain Capital Insurance Fund, L.P.",
+    "amount_usd": null,
+    "action": "approved",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/b4fc311a-fc27-474c-be26-a537f8a41ac8/01.24.23%20SIC%20Minutes.pdf"
+  },
+  {
+    "date": "2023-01-24",
+    "body": "State Investment Council",
+    "meeting_type": "minutes",
+    "fund": "TA XV-A, L.P.",
+    "amount_usd": 225000000,
+    "action": "approved_up_to",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/b4fc311a-fc27-474c-be26-a537f8a41ac8/01.24.23%20SIC%20Minutes.pdf"
+  },
+  {
+    "date": "2023-01-24",
+    "body": "State Investment Council",
+    "meeting_type": "minutes",
+    "fund": "TA Select Opportunities III-A, L.P.",
+    "amount_usd": 75000000,
+    "action": "approved_up_to",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/b4fc311a-fc27-474c-be26-a537f8a41ac8/01.24.23%20SIC%20Minutes.pdf"
+  },
+  {
+    "date": "2023-03",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "Lux Ventures VIII",
+    "amount_usd": 62500000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2023-03",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "Playground Ventures II",
+    "amount_usd": 35000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2023-04-25",
+    "body": "State Investment Council",
+    "meeting_type": "minutes",
+    "fund": "TCG Crossover Fund II",
+    "amount_usd": 50000000,
+    "action": "approved_amount_secondary",
+    "source_url": "https://www.connectmoney.com/stories/new-mexico-sic-adds-500m-to-alternatives-strategies-150m-earmarked-for-real-estate/"
+  },
+  {
+    "date": "2023-08",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "Antler US II",
+    "amount_usd": 40000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2023-08",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "Thayer Ventures IV",
+    "amount_usd": 10000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2023-08",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "Tramway Ventures III",
+    "amount_usd": 20000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2023-09",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "At One Ventures",
+    "amount_usd": 20000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2023-11-28",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Khosla Ventures VIII",
+    "amount_usd": 75000000,
+    "action": "agenda_vote_amount_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2023-11-28",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Dangerous Ventures I",
+    "amount_usd": 10000000,
+    "action": "agenda_vote_amount_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2023-11-28",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Bain Capital Global Situations SMA",
+    "amount_usd": null,
+    "action": "agenda_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/657e26e5-91da-4990-9aeb-3d13a44ee85f/11.28.23"
+  },
+  {
+    "date": "2023-11-28",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Lead Edge Capital VI",
+    "amount_usd": null,
+    "action": "agenda_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/657e26e5-91da-4990-9aeb-3d13a44ee85f/11.28.23"
+  },
+  {
+    "date": "2023-11-28",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "TPG Healthcare Partners II",
+    "amount_usd": null,
+    "action": "agenda_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/657e26e5-91da-4990-9aeb-3d13a44ee85f/11.28.23"
+  },
+  {
+    "date": "2024-01",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "Next Frontier Ventures IV",
+    "amount_usd": 10000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2024-02",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "Airbus Ventures IV",
+    "amount_usd": 20000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2024-02",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "Upfront VIII",
+    "amount_usd": 50000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2024-03",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "DCVC Climate",
+    "amount_usd": 50000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2024-05",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "J2 Ventures Argonne",
+    "amount_usd": 14500000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2024-05-28",
+    "body": "State Investment Council",
+    "meeting_type": "meeting_referenced",
+    "fund": "Bain Life Sciences (fund number not in snippet)",
+    "amount_usd": 75000000,
+    "action": "reported_commitment_May_2024",
+    "source_url": "https://www.marketsgroup.org/news/New-Mexico-SIC-Private-Equity"
+  },
+  {
+    "date": "2024-05-28",
+    "body": "State Investment Council",
+    "meeting_type": "meeting_referenced",
+    "fund": "Brightstar (fund number not in snippet)",
+    "amount_usd": 75000000,
+    "action": "reported_commitment_May_2024",
+    "source_url": "https://www.marketsgroup.org/news/New-Mexico-SIC-Private-Equity"
+  },
+  {
+    "date": "2024-05-28",
+    "body": "State Investment Council",
+    "meeting_type": "meeting_referenced",
+    "fund": "Kinderhook (fund number not in snippet)",
+    "amount_usd": 100000000,
+    "action": "reported_commitment_May_2024",
+    "source_url": "https://www.marketsgroup.org/news/New-Mexico-SIC-Private-Equity"
+  },
+  {
+    "date": "2024-05-28",
+    "body": "State Investment Council",
+    "meeting_type": "meeting_referenced",
+    "fund": "SK Capital (fund number not in snippet)",
+    "amount_usd": 100000000,
+    "action": "reported_commitment_May_2024",
+    "source_url": "https://www.marketsgroup.org/news/New-Mexico-SIC-Private-Equity"
+  },
+  {
+    "date": "2024-06-25",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Frazier Life Sciences Public Fund, L.P. and Frazier Life Sciences Public Overage Fund, L.P. (aggregate)",
+    "amount_usd": 50000000,
+    "action": "agenda_vote_amount_secondary",
+    "source_url": "https://www.marketsgroup.org/news/New-Mexico-SIC-Private-Equity"
+  },
+  {
+    "date": "2024-08-20",
+    "body": "Investment Committee",
+    "meeting_type": "secondary_report_of_materials",
+    "fund": "Frazier Healthcare Growth Buyout Fund XI",
+    "amount_usd": 150000000,
+    "action": "reported_allocation",
+    "source_url": "https://www.dakota.com/fundraising-news/new-mexico-sic-allocates-680m-to-alts-mulls-public-debt-rfp"
+  },
+  {
+    "date": "2024-08-20",
+    "body": "Investment Committee",
+    "meeting_type": "secondary_report_of_materials",
+    "fund": "Veritas Capital Fund IX",
+    "amount_usd": 100000000,
+    "action": "reported_allocation",
+    "source_url": "https://www.dakota.com/fundraising-news/new-mexico-sic-allocates-680m-to-alts-mulls-public-debt-rfp"
+  },
+  {
+    "date": "2024-08-20",
+    "body": "Investment Committee",
+    "meeting_type": "secondary_report_of_materials",
+    "fund": "Outlander 3 Magellan",
+    "amount_usd": 30000000,
+    "action": "reported_commitment",
+    "source_url": "https://www.dakota.com/fundraising-news/new-mexico-sic-allocates-680m-to-alts-mulls-public-debt-rfp"
+  },
+  {
+    "date": "2024-08-20",
+    "body": "Investment Committee",
+    "meeting_type": "secondary_report_of_materials",
+    "fund": "Roadrunner Fund I",
+    "amount_usd": 50000000,
+    "action": "reported_commitment_or_reallocation",
+    "source_url": "https://www.dakota.com/fundraising-news/new-mexico-sic-allocates-680m-to-alts-mulls-public-debt-rfp"
+  },
+  {
+    "date": "2024-08-20",
+    "body": "Investment Committee",
+    "meeting_type": "secondary_report_of_materials",
+    "fund": "Frontier Fund I Alpha",
+    "amount_usd": 50000000,
+    "action": "reported_commitment_or_reallocation",
+    "source_url": "https://www.dakota.com/fundraising-news/new-mexico-sic-allocates-680m-to-alts-mulls-public-debt-rfp"
+  },
+  {
+    "date": "2024-09",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "Builders VC III",
+    "amount_usd": 62000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2024-09",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "TK Media Tech Ventures",
+    "amount_usd": 15000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2024-10-29",
+    "body": "Investment Committee",
+    "meeting_type": "secondary_report_of_materials",
+    "fund": "TCG Labs Opportunity I",
+    "amount_usd": 50000000,
+    "action": "reported_allocation",
+    "source_url": "https://www.dakota.com/fundraising-news/new-mexico-sic-allocates-440m-to-private-markets"
+  },
+  {
+    "date": "2024-10-29",
+    "body": "Investment Committee",
+    "meeting_type": "secondary_report_of_materials",
+    "fund": "Antler US New Mexico",
+    "amount_usd": 15000000,
+    "action": "reported_allocation_initial",
+    "source_url": "https://www.dakota.com/fundraising-news/new-mexico-sic-allocates-440m-to-private-markets"
+  },
+  {
+    "date": "2024-10-29",
+    "body": "Investment Committee",
+    "meeting_type": "secondary_report_of_materials",
+    "fund": "Anzu North America Tech Leaders Fund",
+    "amount_usd": 20000000,
+    "action": "reported_allocation",
+    "source_url": "https://www.dakota.com/fundraising-news/new-mexico-sic-allocates-440m-to-private-markets"
+  },
+  {
+    "date": "2024-10-29",
+    "body": "Investment Committee",
+    "meeting_type": "secondary_report_of_materials",
+    "fund": "Builders VC Fund III",
+    "amount_usd": 60000000,
+    "action": "reported_revoted_approved_conflicts_SIC_PR_62M",
+    "source_url": "https://www.dakota.com/fundraising-news/new-mexico-sic-allocates-440m-to-private-markets"
+  },
+  {
+    "date": "2024-11",
+    "body": "State Investment Council",
+    "meeting_type": "commitment_record_month_only",
+    "fund": "UP.Abundance I, UP.Labs I, UP.ventures II (combined)",
+    "amount_usd": 80000000,
+    "action": "commitment_up_to_per_SIC_release",
+    "source_url": "https://www.abq.org/wp-content/uploads/2025/01/SIC-VC-Investments-2023-2024-PR-FINAL-1.8.25.pdf"
+  },
+  {
+    "date": "2025-05-27",
+    "body": "State Investment Council",
+    "meeting_type": "agenda_mirror",
+    "fund": "Advent International GPE XI",
+    "amount_usd": null,
+    "action": "agenda_vote",
+    "source_url": "https://storage.googleapis.com/osmosisfm/documents/2025-05-27/new-mexico-land-grant-permanent-fund/new-mexico-sic-meeting-5-27-25/new-mexico-sic-meeting-5-27-25.pdf"
+  },
+  {
+    "date": "2025-05-27",
+    "body": "State Investment Council",
+    "meeting_type": "agenda_mirror",
+    "fund": "JMI Equity Fund XII",
+    "amount_usd": null,
+    "action": "agenda_vote",
+    "source_url": "https://storage.googleapis.com/osmosisfm/documents/2025-05-27/new-mexico-land-grant-permanent-fund/new-mexico-sic-meeting-5-27-25/new-mexico-sic-meeting-5-27-25.pdf"
+  },
+  {
+    "date": "2025-06-24",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Playground NMSIC Next-Gen Compute SMA",
+    "amount_usd": 50000000,
+    "action": "agenda_recommendation_requiring_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/f7375b58-a359-47df-93c1-a52b4207dad7/6. SIC Agenda June 24"
+  },
+  {
+    "date": "2025-06-24",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Root Ventures IV",
+    "amount_usd": 25000000,
+    "action": "agenda_recommendation_requiring_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/f7375b58-a359-47df-93c1-a52b4207dad7/6. SIC Agenda June 24"
+  },
+  {
+    "date": "2025-06-24",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Greenoaks Capital Opportunities 6",
+    "amount_usd": 75000000,
+    "action": "agenda_recommendation_requiring_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/f7375b58-a359-47df-93c1-a52b4207dad7/6. SIC Agenda June 24"
+  },
+  {
+    "date": "2025-06-24",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "DCVC VII",
+    "amount_usd": 35000000,
+    "action": "agenda_recommendation_requiring_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/f7375b58-a359-47df-93c1-a52b4207dad7/6. SIC Agenda June 24"
+  },
+  {
+    "date": "2025-06-24",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Antler U.S. New Mexico (Top Up)",
+    "amount_usd": 50000000,
+    "action": "agenda_recommendation_requiring_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/f7375b58-a359-47df-93c1-a52b4207dad7/6. SIC Agenda June 24"
+  },
+  {
+    "date": "2025-06-24",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Khosla Ventures IX, Seed G, and Opp III (aggregate)",
+    "amount_usd": 50000000,
+    "action": "agenda_recommendation_requiring_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/f7375b58-a359-47df-93c1-a52b4207dad7/6. SIC Agenda June 24"
+  },
+  {
+    "date": "2025-06-24",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Mercer NMSIC Private Investments (Top Up)",
+    "amount_usd": 200000000,
+    "action": "agenda_recommendation_requiring_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/f7375b58-a359-47df-93c1-a52b4207dad7/6. SIC Agenda June 24"
+  },
+  {
+    "date": "2025-06-24",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Arlington Capital Partners VII",
+    "amount_usd": 100000000,
+    "action": "agenda_recommendation_requiring_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/f7375b58-a359-47df-93c1-a52b4207dad7/6. SIC Agenda June 24"
+  },
+  {
+    "date": "2025-06-24",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "CRV XX",
+    "amount_usd": 50000000,
+    "action": "agenda_recommendation_requiring_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/f7375b58-a359-47df-93c1-a52b4207dad7/6. SIC Agenda June 24"
+  },
+  {
+    "date": "2025-06-24",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Lead Edge Capital VII",
+    "amount_usd": 100000000,
+    "action": "agenda_recommendation_requiring_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/f7375b58-a359-47df-93c1-a52b4207dad7/6. SIC Agenda June 24"
+  },
+  {
+    "date": "2025-06-24",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Playground Ventures IV and Playground Leader Fund II (aggregate)",
+    "amount_usd": 35000000,
+    "action": "agenda_recommendation_requiring_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/f7375b58-a359-47df-93c1-a52b4207dad7/6. SIC Agenda June 24"
+  },
+  {
+    "date": "2025-08-26",
+    "body": "State Investment Council",
+    "meeting_type": "agenda_mirror",
+    "fund": "Lowercarbon Q>10",
+    "amount_usd": 150000000,
+    "action": "agenda_vote",
+    "source_url": "https://storage.googleapis.com/osmosisfm/documents/2025-08-26/new-mexico-state-investment-council/new-mexico-sic-8-26-25/new-mexico-sic-8-26-25.pdf"
+  },
+  {
+    "date": "2025-08-26",
+    "body": "State Investment Council",
+    "meeting_type": "agenda_mirror",
+    "fund": "Lowercarbon NM Opportunity Fund",
+    "amount_usd": 150000000,
+    "action": "agenda_vote",
+    "source_url": "https://storage.googleapis.com/osmosisfm/documents/2025-08-26/new-mexico-state-investment-council/new-mexico-sic-8-26-25/new-mexico-sic-8-26-25.pdf"
+  },
+  {
+    "date": "2025-08-26",
+    "body": "State Investment Council",
+    "meeting_type": "agenda_mirror",
+    "fund": "Offset Fund I",
+    "amount_usd": 100000000,
+    "action": "agenda_vote",
+    "source_url": "https://storage.googleapis.com/osmosisfm/documents/2025-08-26/new-mexico-state-investment-council/new-mexico-sic-8-26-25/new-mexico-sic-8-26-25.pdf"
+  },
+  {
+    "date": "2025-08-26",
+    "body": "State Investment Council",
+    "meeting_type": "agenda_mirror",
+    "fund": "Lightspeed Venture Partners XV-A, XV-B, Select VI, Opportunity Fund III, and Co-Invest Fund I (combined as listed)",
+    "amount_usd": 100000000,
+    "action": "agenda_vote",
+    "source_url": "https://storage.googleapis.com/osmosisfm/documents/2025-08-26/new-mexico-state-investment-council/new-mexico-sic-8-26-25/new-mexico-sic-8-26-25.pdf"
+  },
+  {
+    "date": "2025-08-26",
+    "body": "State Investment Council",
+    "meeting_type": "agenda_mirror",
+    "fund": "J2 Ventures Brookhaven Fund",
+    "amount_usd": 35000000,
+    "action": "agenda_vote",
+    "source_url": "https://storage.googleapis.com/osmosisfm/documents/2025-08-26/new-mexico-state-investment-council/new-mexico-sic-8-26-25/new-mexico-sic-8-26-25.pdf"
+  },
+  {
+    "date": "2025-08-26",
+    "body": "State Investment Council",
+    "meeting_type": "agenda_mirror",
+    "fund": "DCVC VII (Top-Up)",
+    "amount_usd": 15000000,
+    "action": "agenda_vote",
+    "source_url": "https://storage.googleapis.com/osmosisfm/documents/2025-08-26/new-mexico-state-investment-council/new-mexico-sic-8-26-25/new-mexico-sic-8-26-25.pdf"
+  },
+  {
+    "date": "2025-08-26",
+    "body": "State Investment Council",
+    "meeting_type": "agenda_mirror",
+    "fund": "Menlo Ventures XVII, Menlo Inflection IV, and Menlo Ventures Select I (combined as listed)",
+    "amount_usd": 90000000,
+    "action": "agenda_vote",
+    "source_url": "https://storage.googleapis.com/osmosisfm/documents/2025-08-26/new-mexico-state-investment-council/new-mexico-sic-8-26-25/new-mexico-sic-8-26-25.pdf"
+  },
+  {
+    "date": "2025-08-26",
+    "body": "State Investment Council",
+    "meeting_type": "agenda_mirror",
+    "fund": "TCG Crossover Fund III",
+    "amount_usd": 50000000,
+    "action": "agenda_vote",
+    "source_url": "https://storage.googleapis.com/osmosisfm/documents/2025-08-26/new-mexico-state-investment-council/new-mexico-sic-8-26-25/new-mexico-sic-8-26-25.pdf"
+  },
+  {
+    "date": "2025-09-23",
+    "body": "State Investment Council",
+    "meeting_type": "calendar_plus_secondary",
+    "fund": "J2 Infrastructure Tierra Adentro Fund",
+    "amount_usd": 100000000,
+    "action": "reported_approved_up_to",
+    "source_url": "https://www.marketsgroup.org/news/nmsic-commits-235m-private-equity-funds-across-venture-growth-infrastructure"
+  },
+  {
+    "date": "2025-09-23",
+    "body": "State Investment Council",
+    "meeting_type": "calendar_plus_secondary",
+    "fund": "Bessemer Venture Partners Forge Fund II",
+    "amount_usd": 75000000,
+    "action": "reported_approved_up_to",
+    "source_url": "https://www.marketsgroup.org/news/nmsic-commits-235m-private-equity-funds-across-venture-growth-infrastructure"
+  },
+  {
+    "date": "2025-09-23",
+    "body": "State Investment Council",
+    "meeting_type": "calendar_plus_secondary",
+    "fund": "TCG Fund VI",
+    "amount_usd": 30000000,
+    "action": "reported_approved",
+    "source_url": "https://www.marketsgroup.org/news/nmsic-commits-235m-private-equity-funds-across-venture-growth-infrastructure"
+  },
+  {
+    "date": "2025-09-23",
+    "body": "State Investment Council",
+    "meeting_type": "calendar_plus_secondary",
+    "fund": "TCG Opportunities IV",
+    "amount_usd": 30000000,
+    "action": "reported_approved",
+    "source_url": "https://www.marketsgroup.org/news/nmsic-commits-235m-private-equity-funds-across-venture-growth-infrastructure"
+  },
+  {
+    "date": "2025-10",
+    "body": "State Investment Council",
+    "meeting_type": "secondary_report_month_only",
+    "fund": "Greenoaks-managed fund of one (name as reported)",
+    "amount_usd": 75000000,
+    "action": "reported_commitment_up_to",
+    "source_url": "https://www.pei-services.com/new-mexico-doubles-down-on-greenoaks/"
+  },
+  {
+    "date": "2025-11-25",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Acequia (SVCP, new)",
+    "amount_usd": 15000000,
+    "action": "agenda_proposed_vote_not_minutes_confirmed",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/98dfb7ff-65c1-451b-b22f-c35100c0c562/11.%20SIC%20Agenda%20November%2025,%202025.pdf"
+  },
+  {
+    "date": "2025-11-25",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Frist Cressey IV",
+    "amount_usd": 40000000,
+    "action": "agenda_proposed_vote_not_minutes_confirmed",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/98dfb7ff-65c1-451b-b22f-c35100c0c562/11.%20SIC%20Agenda%20November%2025,%202025.pdf"
+  },
+  {
+    "date": "2025-11-25",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Morpheus III",
+    "amount_usd": 15000000,
+    "action": "agenda_proposed_vote_not_minutes_confirmed",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/98dfb7ff-65c1-451b-b22f-c35100c0c562/11.%20SIC%20Agenda%20November%2025,%202025.pdf"
+  },
+  {
+    "date": "2025-11-25",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Anzu (amount not shown on agenda)",
+    "amount_usd": null,
+    "action": "agenda_proposed_vote_not_minutes_confirmed",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/98dfb7ff-65c1-451b-b22f-c35100c0c562/11.%20SIC%20Agenda%20November%2025,%202025.pdf"
+  },
+  {
+    "date": "2025-11-25",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Cure Ventures II",
+    "amount_usd": 50000000,
+    "action": "agenda_proposed_vote_not_minutes_confirmed",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/98dfb7ff-65c1-451b-b22f-c35100c0c562/11.%20SIC%20Agenda%20November%2025,%202025.pdf"
+  },
+  {
+    "date": "2025-11-25",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Lux IX",
+    "amount_usd": 50000000,
+    "action": "agenda_proposed_vote_not_minutes_confirmed",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/98dfb7ff-65c1-451b-b22f-c35100c0c562/11.%20SIC%20Agenda%20November%2025,%202025.pdf"
+  },
+  {
+    "date": "2025-11-25",
+    "body": "State Investment Council",
+    "meeting_type": "agenda",
+    "fund": "Scout V",
+    "amount_usd": 15000000,
+    "action": "agenda_proposed_vote_not_minutes_confirmed",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/98dfb7ff-65c1-451b-b22f-c35100c0c562/11.%20SIC%20Agenda%20November%2025,%202025.pdf"
+  },
+  {
+    "date": "2025-Q4",
+    "body": "State Investment Council",
+    "meeting_type": "secondary_list_not_meeting",
+    "fund": "Greenoaks SMA",
+    "amount_usd": null,
+    "action": "listed_no_per_fund_amount",
+    "source_url": "https://www.dakota.com/resources/blog/consultant-led-venture-capital-allocations-from-q4-2025"
+  },
+  {
+    "date": "2025-Q4",
+    "body": "State Investment Council",
+    "meeting_type": "secondary_list_not_meeting",
+    "fund": "Cure Ventures Fund II",
+    "amount_usd": null,
+    "action": "listed_no_per_fund_amount",
+    "source_url": "https://www.dakota.com/resources/blog/consultant-led-venture-capital-allocations-from-q4-2025"
+  },
+  {
+    "date": "2026-01-27",
+    "body": "State Investment Council",
+    "meeting_type": "calendar_plus_secondary",
+    "fund": "At One Ventures (re-up, fund number not in snippet)",
+    "amount_usd": 30000000,
+    "action": "reported_approved",
+    "source_url": "https://www.linkedin.com/posts/nmsic_building-the-next-decade-of-opportunity-activity-7531439102840385537-dn8K"
+  },
+  {
+    "date": "2026-02-24",
+    "body": "State Investment Council",
+    "meeting_type": "calendar_plus_secondary",
+    "fund": "Acequia Capital Origin",
+    "amount_usd": 9000000,
+    "action": "reported_approved",
+    "source_url": "https://www.connectmoney.com/stories/new-mexico-sic-commits-415m-across-credit-venture-and-buyouts/"
+  },
+  {
+    "date": "2026-02-24",
+    "body": "State Investment Council",
+    "meeting_type": "calendar_plus_secondary",
+    "fund": "Acequia Capital Origin SBIC Fund",
+    "amount_usd": 6000000,
+    "action": "reported_approved",
+    "source_url": "https://www.connectmoney.com/stories/new-mexico-sic-commits-415m-across-credit-venture-and-buyouts/"
+  },
+  {
+    "date": "2026-02-24",
+    "body": "State Investment Council",
+    "meeting_type": "calendar_plus_secondary",
+    "fund": "Kinderhook Strategic Opportunities Fund I",
+    "amount_usd": 100000000,
+    "action": "reported_approved",
+    "source_url": "https://www.connectmoney.com/stories/new-mexico-sic-commits-415m-across-credit-venture-and-buyouts/"
+  },
+  {
+    "date": "2026-10-20",
+    "body": "Investment Committee",
+    "meeting_type": "agenda",
+    "fund": "Advent Mid-Market Private Equity SCSP",
+    "amount_usd": 100000000,
+    "action": "agenda_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/86901400-d0a1-4484-b572-18a171bba573/10%20-%20Investment%20Committee%20Agenda%20October%2020,%202026.pdf"
+  },
+  {
+    "date": "2026-10-20",
+    "body": "Investment Committee",
+    "meeting_type": "agenda",
+    "fund": "Lightspeed AI Renaissance Fund, L.P.",
+    "amount_usd": 100000000,
+    "action": "agenda_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/86901400-d0a1-4484-b572-18a171bba573/10%20-%20Investment%20Committee%20Agenda%20October%2020,%202026.pdf"
+  },
+  {
+    "date": "2026-10-20",
+    "body": "Investment Committee",
+    "meeting_type": "agenda",
+    "fund": "Lightspeed AI Renaissance Co-Invest",
+    "amount_usd": 20000000,
+    "action": "agenda_vote",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/86901400-d0a1-4484-b572-18a171bba573/10%20-%20Investment%20Committee%20Agenda%20October%2020,%202026.pdf"
+  },
+  {
+    "date": "2026-10-27",
+    "body": "State Investment Council",
+    "meeting_type": "secondary_report",
+    "fund": "Advent Mid-Market Private Equity",
+    "amount_usd": 100000000,
+    "action": "reported_approved",
+    "source_url": "https://alpha-maven.com/story/alternative-investment/new-mexico-state-investment-council-commits-more-than-1-billion-to-alternatives"
+  },
+  {
+    "date": "2026-10-27",
+    "body": "State Investment Council",
+    "meeting_type": "secondary_report",
+    "fund": "Lightspeed AI Renaissance Fund",
+    "amount_usd": 100000000,
+    "action": "reported_approved",
+    "source_url": "https://alpha-maven.com/story/alternative-investment/new-mexico-state-investment-council-commits-more-than-1-billion-to-alternatives"
+  },
+  {
+    "date": "2026-10-27",
+    "body": "State Investment Council",
+    "meeting_type": "secondary_report",
+    "fund": "Lightspeed AI Renaissance co-investment",
+    "amount_usd": 20000000,
+    "action": "reported_approved",
+    "source_url": "https://alpha-maven.com/story/alternative-investment/new-mexico-state-investment-council-commits-more-than-1-billion-to-alternatives"
+  },
+  {
+    "date": "2026-11-24",
+    "body": "State Investment Council",
+    "meeting_type": "calendar_plus_secondary",
+    "fund": "Greenoaks 7",
+    "amount_usd": 100000000,
+    "action": "reported_approved_up_to",
+    "source_url": "https://www.privatewealthdaily.com/story/new-mexico-sic-approves-515m-across-venture-buyout-infrastructure"
+  },
+  {
+    "date": "2026-11-24",
+    "body": "State Investment Council",
+    "meeting_type": "calendar_plus_secondary",
+    "fund": "Alpine Investors X",
+    "amount_usd": 100000000,
+    "action": "reported_approved_up_to",
+    "source_url": "https://www.privatewealthdaily.com/story/new-mexico-sic-approves-515m-across-venture-buyout-infrastructure"
+  },
+  {
+    "date": "2026-11-24",
+    "body": "State Investment Council",
+    "meeting_type": "calendar_plus_secondary",
+    "fund": "H.I.G. Infrastructure Partners Fund II and related coinvestment vehicle",
+    "amount_usd": 315000000,
+    "action": "reported_approved",
+    "source_url": "https://alpha-maven.com/story/allocators/new-mexico-sic-approves-515-million-in-private-market-investments-discusses-nvidia-shakeup-albuquerque-journal"
+  },
+  {
+    "date": "2026-05-26",
+    "body": "State Investment Council",
+    "meeting_type": "minutes",
+    "fund": "Ampersand 2026, L.P.",
+    "amount_usd": 75000000,
+    "action": "approved_minutes_out_of_scope",
+    "reconciliation": "(d) outside funds dataset scope: minutes describe a healthcare-focused private equity manager; no existing funds/meetings record. Not added to VC funds/total.",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/c8b28eec-f47f-450d-aeeb-27657e3a1ad7/SIC%20Minutes%2005%20May%2026,%202026.pdf"
+  },
+  {
+    "date": "2026-05-26",
+    "body": "State Investment Council",
+    "meeting_type": "minutes",
+    "fund": "Valiant Peregrine Fund 3, L.P.",
+    "amount_usd": 50000000,
+    "action": "approved_minutes_out_of_scope",
+    "reconciliation": "(d) outside funds dataset scope: minutes describe growth equity, later-stage private technology/consumer; no existing record. Not added to VC funds/total.",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/c8b28eec-f47f-450d-aeeb-27657e3a1ad7/SIC%20Minutes%2005%20May%2026,%202026.pdf"
+  },
+  {
+    "date": "2026-05-26",
+    "body": "State Investment Council",
+    "meeting_type": "minutes",
+    "fund": "Up Abundance Fund I, L.P.",
+    "amount_usd": 26000000,
+    "action": "approved_reallocation_minutes",
+    "reconciliation": "(a) same existing Nov 2024 UP aggregate: minutes reallocate $26M from Up Labs Fund I to Up Abundance Fund I without increasing the $80M UP Partners commitment. Funds amount/total unchanged.",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/c8b28eec-f47f-450d-aeeb-27657e3a1ad7/SIC%20Minutes%2005%20May%2026,%202026.pdf"
+  },
+  {
+    "date": "2026-05-26",
+    "body": "State Investment Council",
+    "meeting_type": "minutes",
+    "fund": "Outlander Fund IV and Outlander Opportunity Fund I",
+    "amount_usd": 50000000,
+    "action": "approved_minutes",
+    "reconciliation": "(a) already recorded May 2026, $50M, SVCP; minutes split $30M Fund IV + $20M Opportunity I. No duplicate/total change.",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/c8b28eec-f47f-450d-aeeb-27657e3a1ad7/SIC%20Minutes%2005%20May%2026,%202026.pdf"
+  },
+  {
+    "date": "2026-05-26",
+    "body": "State Investment Council",
+    "meeting_type": "minutes",
+    "fund": "8VC Fund VII, L.P.",
+    "amount_usd": 40000000,
+    "action": "approved_minutes_unreconciled_name",
+    "reconciliation": "(b/e) conflicting name: existing May 2026 SVCP record is 8VC Fund V, $40M; minutes say 8VC Fund VII, $40M. Same date/amount/manager but numeral conflict not resolved here; funds name/amount/total unchanged, flagged.",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/c8b28eec-f47f-450d-aeeb-27657e3a1ad7/SIC%20Minutes%2005%20May%2026,%202026.pdf"
+  },
+  {
+    "date": "2026-05-26",
+    "body": "State Investment Council",
+    "meeting_type": "minutes",
+    "fund": "AV Fund V, L.P. (Airbus Ventures)",
+    "amount_usd": 20000000,
+    "action": "approved_minutes",
+    "reconciliation": "(a) already recorded as Airbus Ventures V, May 2026, $20M, SVCP; minutes identify Airbus Ventures presenters. No duplicate/total change.",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/c8b28eec-f47f-450d-aeeb-27657e3a1ad7/SIC%20Minutes%2005%20May%2026,%202026.pdf"
+  },
+  {
+    "date": "2026-05-26",
+    "body": "State Investment Council",
+    "meeting_type": "minutes",
+    "fund": "DCVC Energy + Climate II",
+    "amount_usd": 50000000,
+    "action": "approved_minutes",
+    "reconciliation": "(a) already recorded as DCVC Energy and Climate II, May 2026, $50M, SVCP. No duplicate/total change.",
+    "source_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/c8b28eec-f47f-450d-aeeb-27657e3a1ad7/SIC%20Minutes%2005%20May%2026,%202026.pdf"
+  }
+]

@@ -1,0 +1,1259 @@
+{
+  "source": "https://www.sic.state.nm.us/council-committees/meeting-materials/",
+  "inventoried_live_browser": "2026-12-14",
+  "scope": "12 folders: SIC Agendas/Meeting Materials/Minutes 2024-2026 and Council Investment Committee Meeting Agendas 2024-2026",
+  "documents_total": 123,
+  "folder_counts": {
+    "State Investment Council Agendas 2026": 11,
+    "State Investment Council Agendas 2025": 12,
+    "State Investment Council Agendas 2024": 11,
+    "State Investment Council Meeting Materials 2026": 10,
+    "State Investment Council Meeting Materials 2025": 10,
+    "State Investment Council Meeting Materials 2024": 10,
+    "State Investment Council Minutes 2026": 5,
+    "State Investment Council Minutes 2025": 11,
+    "State Investment Council Minutes 2024": 11,
+    "Council Investment Committee Meeting Agendas 2026": 10,
+    "Council Investment Committee Meeting Agendas 2025": 12,
+    "Council Investment Committee Meeting Agendas 2024": 10
+  },
+  "notes": [
+    "Titles exactly as listed, in folder order.",
+    "No July State Investment Council documents in 2024-2026; Council Investment Committee does list 7 - Investment Committee Agenda July 15, 2025.",
+    "No December 2026 documents and no Jun-Nov 2026 SIC minutes posted as of Dec 14, 2026.",
+    "Document-level inventory kept separate from meetings_index.json to avoid duplicating existing meeting entries; only the extracted May 26, 2026 minutes were added as a meeting entry.",
+    "Per-document PDF URLs only for files actually opened."
+  ],
+  "documents": [
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2026,
+      "folder_order": 1,
+      "title": "_11.24.26 SIC Final Agenda",
+      "pdf_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/f2ac6ed4-ef05-4a24-bbd4-05545f7ae88f/_11.24.26%20SIC%20Final%20Agenda.pdf",
+      "pdf_url_note": null,
+      "dedupe_key": "State Investment Council|Agendas|2026|_11.24.26 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2026,
+      "folder_order": 2,
+      "title": "_10.27.26 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2026|_10.27.26 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2026,
+      "folder_order": 3,
+      "title": "_09.22.26 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2026|_09.22.26 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2026,
+      "folder_order": 4,
+      "title": "_08.25.26 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2026|_08.25.26 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2026,
+      "folder_order": 5,
+      "title": "_06.23.26 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2026|_06.23.26 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2026,
+      "folder_order": 6,
+      "title": "_05.26.26 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2026|_05.26.26 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2026,
+      "folder_order": 7,
+      "title": "_04.28.26 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2026|_04.28.26 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2026,
+      "folder_order": 8,
+      "title": "_03.24.26 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2026|_03.24.26 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2026,
+      "folder_order": 9,
+      "title": "_02.24.26 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2026|_02.24.26 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2026,
+      "folder_order": 10,
+      "title": "_01.27.26 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2026|_01.27.26 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2026,
+      "folder_order": 11,
+      "title": "November 2026 Council Strategic Planning Session Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2026|November 2026 Council Strategic Planning Session Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2025,
+      "folder_order": 1,
+      "title": "_12.16.25 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2025|_12.16.25 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2025,
+      "folder_order": 2,
+      "title": "_11.25.25 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2025|_11.25.25 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2025,
+      "folder_order": 3,
+      "title": "_10.28.25 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2025|_10.28.25 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2025,
+      "folder_order": 4,
+      "title": "_09.23.25 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2025|_09.23.25 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2025,
+      "folder_order": 5,
+      "title": "_08.26.25 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2025|_08.26.25 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2025,
+      "folder_order": 6,
+      "title": "_06.24.25 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2025|_06.24.25 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2025,
+      "folder_order": 7,
+      "title": "_05.27.25 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2025|_05.27.25 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2025,
+      "folder_order": 8,
+      "title": "_04.22.25 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2025|_04.22.25 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2025,
+      "folder_order": 9,
+      "title": "_03.25.25 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2025|_03.25.25 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2025,
+      "folder_order": 10,
+      "title": "_02.25.25 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2025|_02.25.25 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2025,
+      "folder_order": 11,
+      "title": "_01.28.25 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2025|_01.28.25 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2025,
+      "folder_order": 12,
+      "title": "November 2025 Council Strategic Planning Session Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2025|November 2025 Council Strategic Planning Session Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2024,
+      "folder_order": 1,
+      "title": "_12.17.24 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2024|_12.17.24 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2024,
+      "folder_order": 2,
+      "title": "_11.26.24 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2024|_11.26.24 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2024,
+      "folder_order": 3,
+      "title": "_10.22.24 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2024|_10.22.24 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2024,
+      "folder_order": 4,
+      "title": "_09.24.24 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2024|_09.24.24 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2024,
+      "folder_order": 5,
+      "title": "_08.27.24 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2024|_08.27.24 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2024,
+      "folder_order": 6,
+      "title": "_06.25.24 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2024|_06.25.24 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2024,
+      "folder_order": 7,
+      "title": "_05.28.24 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2024|_05.28.24 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2024,
+      "folder_order": 8,
+      "title": "_04.23.24 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2024|_04.23.24 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2024,
+      "folder_order": 9,
+      "title": "_03.26.24 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2024|_03.26.24 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2024,
+      "folder_order": 10,
+      "title": "_02.27.24 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2024|_02.27.24 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Agendas",
+      "year": 2024,
+      "folder_order": 11,
+      "title": "_01.30.24 SIC Final Agenda",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Agendas|2024|_01.30.24 SIC Final Agenda"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2026,
+      "folder_order": 1,
+      "title": "_10.27.26 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2026|_10.27.26 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2026,
+      "folder_order": 2,
+      "title": "_09.22.26 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2026|_09.22.26 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2026,
+      "folder_order": 3,
+      "title": "_08.25.26 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2026|_08.25.26 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2026,
+      "folder_order": 4,
+      "title": "_06.23.26 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2026|_06.23.26 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2026,
+      "folder_order": 5,
+      "title": "_05.26.26 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2026|_05.26.26 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2026,
+      "folder_order": 6,
+      "title": "_04.28.26 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2026|_04.28.26 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2026,
+      "folder_order": 7,
+      "title": "_03.24.26 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2026|_03.24.26 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2026,
+      "folder_order": 8,
+      "title": "_02.24.26 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2026|_02.24.26 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2026,
+      "folder_order": 9,
+      "title": "_01.27.26 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2026|_01.27.26 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2026,
+      "folder_order": 10,
+      "title": "November 2026 Council Strategic Planning Session Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2026|November 2026 Council Strategic Planning Session Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2025,
+      "folder_order": 1,
+      "title": "_11.25.25 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2025|_11.25.25 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2025,
+      "folder_order": 2,
+      "title": "_10.28.25 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2025|_10.28.25 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2025,
+      "folder_order": 3,
+      "title": "_09.23.25 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2025|_09.23.25 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2025,
+      "folder_order": 4,
+      "title": "_08.26.25 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2025|_08.26.25 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2025,
+      "folder_order": 5,
+      "title": "_06.24.25 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2025|_06.24.25 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2025,
+      "folder_order": 6,
+      "title": "_05.27.25 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2025|_05.27.25 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2025,
+      "folder_order": 7,
+      "title": "_04.22.25 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2025|_04.22.25 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2025,
+      "folder_order": 8,
+      "title": "_03.25.25 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2025|_03.25.25 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2025,
+      "folder_order": 9,
+      "title": "_02.25.25 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2025|_02.25.25 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2025,
+      "folder_order": 10,
+      "title": "_01.28.25 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2025|_01.28.25 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2024,
+      "folder_order": 1,
+      "title": "_11.26.24 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2024|_11.26.24 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2024,
+      "folder_order": 2,
+      "title": "_10.22.24 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2024|_10.22.24 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2024,
+      "folder_order": 3,
+      "title": "_09.24.24 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2024|_09.24.24 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2024,
+      "folder_order": 4,
+      "title": "_08.27.24 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2024|_08.27.24 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2024,
+      "folder_order": 5,
+      "title": "_06.25.24 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2024|_06.25.24 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2024,
+      "folder_order": 6,
+      "title": "_05.28.24 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2024|_05.28.24 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2024,
+      "folder_order": 7,
+      "title": "_04.23.24 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2024|_04.23.24 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2024,
+      "folder_order": 8,
+      "title": "_03.26.24 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2024|_03.26.24 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2024,
+      "folder_order": 9,
+      "title": "_02.27.24 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2024|_02.27.24 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Meeting Materials",
+      "year": 2024,
+      "folder_order": 10,
+      "title": "_01.30.24 SIC Meeting Materials",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Meeting Materials|2024|_01.30.24 SIC Meeting Materials"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2026,
+      "folder_order": 1,
+      "title": "SIC Minutes 01 January 27 2026",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2026|SIC Minutes 01 January 27 2026"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2026,
+      "folder_order": 2,
+      "title": "SIC Minutes 02 February 24 2026",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2026|SIC Minutes 02 February 24 2026"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2026,
+      "folder_order": 3,
+      "title": "SIC Minutes 03 March 24 2026",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2026|SIC Minutes 03 March 24 2026"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2026,
+      "folder_order": 4,
+      "title": "SIC Minutes 04 April 28, 2026",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2026|SIC Minutes 04 April 28, 2026"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2026,
+      "folder_order": 5,
+      "title": "SIC Minutes 05 May 26, 2026",
+      "pdf_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/c8b28eec-f47f-450d-aeeb-27657e3a1ad7/SIC%20Minutes%2005%20May%2026,%202026.pdf",
+      "pdf_url_note": null,
+      "dedupe_key": "State Investment Council|Minutes|2026|SIC Minutes 05 May 26, 2026"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2025,
+      "folder_order": 1,
+      "title": "SIC Minutes 01 January 28 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2025|SIC Minutes 01 January 28 2025"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2025,
+      "folder_order": 2,
+      "title": "SIC Minutes 02 February 25 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2025|SIC Minutes 02 February 25 2025"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2025,
+      "folder_order": 3,
+      "title": "SIC Minutes 03 March 25 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2025|SIC Minutes 03 March 25 2025"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2025,
+      "folder_order": 4,
+      "title": "SIC Minutes 04 April 22, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2025|SIC Minutes 04 April 22, 2025"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2025,
+      "folder_order": 5,
+      "title": "SIC Minutes 05 May 27, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2025|SIC Minutes 05 May 27, 2025"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2025,
+      "folder_order": 6,
+      "title": "SIC Minutes 06 June 24, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2025|SIC Minutes 06 June 24, 2025"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2025,
+      "folder_order": 7,
+      "title": "SIC Minutes 08 August 26, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2025|SIC Minutes 08 August 26, 2025"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2025,
+      "folder_order": 8,
+      "title": "SIC Minutes 09 September 23, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2025|SIC Minutes 09 September 23, 2025"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2025,
+      "folder_order": 9,
+      "title": "SIC Minutes 10 October 28, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2025|SIC Minutes 10 October 28, 2025"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2025,
+      "folder_order": 10,
+      "title": "SIC Minutes 11 November 25, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2025|SIC Minutes 11 November 25, 2025"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2025,
+      "folder_order": 11,
+      "title": "SIC Minutes 12 December 16, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2025|SIC Minutes 12 December 16, 2025"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2024,
+      "folder_order": 1,
+      "title": "SIC Minutes 01 January 30 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2024|SIC Minutes 01 January 30 2024"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2024,
+      "folder_order": 2,
+      "title": "SIC Minutes 02 February 27 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2024|SIC Minutes 02 February 27 2024"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2024,
+      "folder_order": 3,
+      "title": "SIC Minutes 03 March 26 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2024|SIC Minutes 03 March 26 2024"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2024,
+      "folder_order": 4,
+      "title": "SIC Minutes 04 April 23, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2024|SIC Minutes 04 April 23, 2024"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2024,
+      "folder_order": 5,
+      "title": "SIC Minutes 05 May 28, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2024|SIC Minutes 05 May 28, 2024"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2024,
+      "folder_order": 6,
+      "title": "SIC Minutes 06 June 25, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2024|SIC Minutes 06 June 25, 2024"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2024,
+      "folder_order": 7,
+      "title": "SIC Minutes 08 August 27, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2024|SIC Minutes 08 August 27, 2024"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2024,
+      "folder_order": 8,
+      "title": "SIC Minutes 09 September 24, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2024|SIC Minutes 09 September 24, 2024"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2024,
+      "folder_order": 9,
+      "title": "SIC Minutes 10 October 22, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2024|SIC Minutes 10 October 22, 2024"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2024,
+      "folder_order": 10,
+      "title": "SIC Minutes 11 November 26, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2024|SIC Minutes 11 November 26, 2024"
+    },
+    {
+      "body": "State Investment Council",
+      "folder_type": "Minutes",
+      "year": 2024,
+      "folder_order": 11,
+      "title": "SIC Minutes 12 December 17, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "State Investment Council|Minutes|2024|SIC Minutes 12 December 17, 2024"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2026,
+      "folder_order": 1,
+      "title": "11- Investment Committee Agenda Nov 17 2026",
+      "pdf_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/40966c09-6639-47e7-a8f3-2e8f1be5ab5a/11-%20Investment%20Committee%20Agenda%20Nov%2017%202026pdf",
+      "pdf_url_note": null,
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2026|11- Investment Committee Agenda Nov 17 2026"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2026,
+      "folder_order": 2,
+      "title": "10 - Investment Committee Agenda October 20, 2026",
+      "pdf_url": "https://api.realfile.rtsclients.com/PublicFiles/7c4d03015a164367930068bfbb95f6a0/86901400-d0a1-4484-b572-18a171bba573/10%20-%20Investment%20Committee%20Agenda%20October%2020,%202026.pdf",
+      "pdf_url_note": null,
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2026|10 - Investment Committee Agenda October 20, 2026"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2026,
+      "folder_order": 3,
+      "title": "9 - Investment Committee Agenda September 15, 2026",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2026|9 - Investment Committee Agenda September 15, 2026"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2026,
+      "folder_order": 4,
+      "title": "8 - Investment Committee Agenda August 18 2026",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2026|8 - Investment Committee Agenda August 18 2026"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2026,
+      "folder_order": 5,
+      "title": "6 - Investment Committee Agenda June 16 2026",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2026|6 - Investment Committee Agenda June 16 2026"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2026,
+      "folder_order": 6,
+      "title": "5 - Investment Committee Agenda May 19, 2026",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2026|5 - Investment Committee Agenda May 19, 2026"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2026,
+      "folder_order": 7,
+      "title": "4 - Investment Committee Agenda April 21, 2026",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2026|4 - Investment Committee Agenda April 21, 2026"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2026,
+      "folder_order": 8,
+      "title": "3 - Investment Committee Agenda March 17, 2026",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2026|3 - Investment Committee Agenda March 17, 2026"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2026,
+      "folder_order": 9,
+      "title": "2 - Investment Committee Agenda February 17, 2026",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2026|2 - Investment Committee Agenda February 17, 2026"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2026,
+      "folder_order": 10,
+      "title": "1 - Investment Committee Agenda January 20, 2026",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2026|1 - Investment Committee Agenda January 20, 2026"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2025,
+      "folder_order": 1,
+      "title": "12 - Investment Committee Agenda December 9, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2025|12 - Investment Committee Agenda December 9, 2025"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2025,
+      "folder_order": 2,
+      "title": "11 - Investment Committee Agenda November 18, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2025|11 - Investment Committee Agenda November 18, 2025"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2025,
+      "folder_order": 3,
+      "title": "10 - Investment Committee Agenda October 21, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2025|10 - Investment Committee Agenda October 21, 2025"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2025,
+      "folder_order": 4,
+      "title": "9 - Investment Committee Agenda September 16, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2025|9 - Investment Committee Agenda September 16, 2025"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2025,
+      "folder_order": 5,
+      "title": "8 - Investment Committee Agenda August 19, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2025|8 - Investment Committee Agenda August 19, 2025"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2025,
+      "folder_order": 6,
+      "title": "7 - Investment Committee Agenda July 15, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2025|7 - Investment Committee Agenda July 15, 2025"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2025,
+      "folder_order": 7,
+      "title": "6 - Investment Committee Agenda June 17, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2025|6 - Investment Committee Agenda June 17, 2025"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2025,
+      "folder_order": 8,
+      "title": "5 - Investment Committee Agenda May 20, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2025|5 - Investment Committee Agenda May 20, 2025"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2025,
+      "folder_order": 9,
+      "title": "4 - Investment Committee Agenda April 15, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2025|4 - Investment Committee Agenda April 15, 2025"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2025,
+      "folder_order": 10,
+      "title": "3 - Investment Committee Agenda March 18, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2025|3 - Investment Committee Agenda March 18, 2025"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2025,
+      "folder_order": 11,
+      "title": "2 - Investment Committee Agenda February 18, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2025|2 - Investment Committee Agenda February 18, 2025"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2025,
+      "folder_order": 12,
+      "title": "1 - Investment Committee Agenda January 21, 2025",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2025|1 - Investment Committee Agenda January 21, 2025"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2024,
+      "folder_order": 1,
+      "title": "11 - Investment Committee Agenda November 19, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2024|11 - Investment Committee Agenda November 19, 2024"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2024,
+      "folder_order": 2,
+      "title": "10 - Investment Committee Agenda October 15, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2024|10 - Investment Committee Agenda October 15, 2024"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2024,
+      "folder_order": 3,
+      "title": "9 - Investment Committee Agenda September 17, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2024|9 - Investment Committee Agenda September 17, 2024"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2024,
+      "folder_order": 4,
+      "title": "8 - Investment Committee Agenda August 20, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2024|8 - Investment Committee Agenda August 20, 2024"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2024,
+      "folder_order": 5,
+      "title": "6 - Investment Committee Agenda June 18, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2024|6 - Investment Committee Agenda June 18, 2024"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2024,
+      "folder_order": 6,
+      "title": "5 - Investment Committee Agenda May 21, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2024|5 - Investment Committee Agenda May 21, 2024"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2024,
+      "folder_order": 7,
+      "title": "4 - Investment Committee Agenda April 16, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2024|4 - Investment Committee Agenda April 16, 2024"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2024,
+      "folder_order": 8,
+      "title": "3 - Investment Committee Agenda March 19, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2024|3 - Investment Committee Agenda March 19, 2024"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2024,
+      "folder_order": 9,
+      "title": "2 - Investment Committee Agenda February 20, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2024|2 - Investment Committee Agenda February 20, 2024"
+    },
+    {
+      "body": "Council Investment Committee",
+      "folder_type": "Meeting Agendas",
+      "year": 2024,
+      "folder_order": 10,
+      "title": "1 - Investment Committee Agenda January 23, 2024",
+      "pdf_url": null,
+      "pdf_url_note": "Not captured: RealFile GUID appears only after opening the individual file; do not invent.",
+      "dedupe_key": "Council Investment Committee|Meeting Agendas|2024|1 - Investment Committee Agenda January 23, 2024"
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+[
+  {
+    "startup": "Armonica Technologies (now Daisy Genomics)",
+    "hq": "Albuquerque, NM",
+    "nm_presence": "Albuquerque-based",
+    "is_new_mexico": true,
+    "sector": "Genomics / life sciences tools",
+    "round_date": "2021-10-18",
+    "round_type": "Series B",
+    "round_amount_usd": 2000000,
+    "lead_investors": [],
+    "other_investors": [
+      "Hamamatsu Photonics K.K.",
+      "Cottonwood Technology Fund",
+      "Sun Mountain Capital",
+      "Tramway Venture Partners"
+    ],
+    "sic_backed_funds": [
+      "Tramway Venture Partners"
+    ],
+    "press_release_url": "https://tramwayventures.com/armonica-technologies-closes-b-round-financing/",
+    "source_date": "2021-10-18",
+    "source_type": "Press release repost (PR Newswire)",
+    "sic_direct_amount_usd": null,
+    "sic_direct_note": "Not disclosed in source; SIC is an LP in the named fund(s), round total is not SIC direct amount."
+  },
+  {
+    "startup": "Nob Hill Therapeutics",
+    "hq": "Albuquerque, NM",
+    "nm_presence": "Albuquerque dateline",
+    "is_new_mexico": true,
+    "sector": "Pulmonary medical device / therapeutics",
+    "round_date": "2024-08-06",
+    "round_type": "Series A (first close)",
+    "round_amount_usd": 3000000,
+    "lead_investors": [
+      "Tramway Venture Partners"
+    ],
+    "other_investors": [
+      "TCA Venture Group",
+      "VIC Technology Venture Development"
+    ],
+    "sic_backed_funds": [
+      "Tramway Venture Partners"
+    ],
+    "press_release_url": "https://www.Prweb.com/releases/nob-hill-therapeutics-secures-series-a-funding-to-advance-breakthrough-respiratory-technologies-302213983.html",
+    "source_date": "2024-08-06",
+    "source_type": "Press release (PRWeb)",
+    "sic_direct_amount_usd": null,
+    "sic_direct_note": "Not disclosed in source; SIC is an LP in the named fund(s), round total is not SIC direct amount."
+  },
+  {
+    "startup": "Breezy Med (formerly Build With Robots)",
+    "hq": "Albuquerque, NM",
+    "nm_presence": "Albuquerque dateline",
+    "is_new_mexico": true,
+    "sector": "Automated disinfection / health tech",
+    "round_date": "2025-03-04",
+    "round_type": "Strategic investments (amount undisclosed)",
+    "round_amount_usd": null,
+    "lead_investors": [],
+    "other_investors": [
+      "Cerracap Ventures",
+      "Tramway Ventures"
+    ],
+    "sic_backed_funds": [
+      "CerraCap Ventures",
+      "Tramway Ventures"
+    ],
+    "press_release_url": "https://rss.globenewswire.com/news-release/2025/03/04/3036997/0/en/Build-With-Robots-Rebrands-as-Breezy-Med-Following-Strategic-Investment-and-Healthcare-Expansion.html",
+    "source_date": "2025-03-04",
+    "source_type": "Press release (GlobeNewswire)",
+    "sic_direct_amount_usd": null,
+    "sic_direct_note": "Not disclosed in source; SIC is an LP in the named fund(s), round total is not SIC direct amount."
+  },
+  {
+    "startup": "XGS Energy",
+    "hq": "Houston, TX",
+    "nm_presence": "Flagship project in New Mexico per Anzu/XGS Nov 2026 release; NM Meta project in prior sample",
+    "is_new_mexico": false,
+    "sector": "Geothermal energy",
+    "round_date": "2025-03-26",
+    "round_type": "New financing (type not labelled in release excerpt)",
+    "round_amount_usd": 13000000,
+    "lead_investors": [],
+    "other_investors": [
+      "Aligned Climate Capital",
+      "ClearSky",
+      "ClimateIC",
+      "WovenEarth Ventures"
+    ],
+    "sic_backed_funds": [
+      "Anzu Partners (historic investor; release says inside investors participated but does not name Anzu in this round)"
+    ],
+    "press_release_url": "https://www.anzupartners.com/2025/03/26/xgs-energy-secures-additional-13-million-to-accelerate-advanced-geothermal-deployment/",
+    "source_date": "2025-03-26",
+    "source_type": "Press release repost (Business Wire via Anzu)",
+    "sic_direct_amount_usd": null,
+    "sic_direct_note": "Not disclosed in source; SIC is an LP in the named fund(s), round total is not SIC direct amount."
+  },
+  {
+    "startup": "X-Bow Systems",
+    "hq": "Albuquerque, NM",
+    "nm_presence": "Based in Albuquerque",
+    "is_new_mexico": true,
+    "sector": "Solid rocket motors / defense",
+    "round_date": "2025-05-12",
+    "round_type": "Series B final closing (over $105M total; amount recorded as headline floor)",
+    "round_amount_usd": 105000000,
+    "lead_investors": [
+      "Lockheed Martin (strategic portion)"
+    ],
+    "other_investors": [
+      "Razor's Edge Ventures",
+      "Crosslink Capital",
+      "Balerion Space Ventures",
+      "Boeing Ventures",
+      "Bravo Victor Venture Capital",
+      "Upsher Management Company",
+      "Capital Factory Ventures",
+      "Arkenstone Capital",
+      "Event Horizon Capital"
+    ],
+    "sic_backed_funds": [
+      "Crosslink Capital"
+    ],
+    "press_release_url": "https://www.prnewswire.com/news-releases/x-bow-systems-announces-final-closing-of-over-105-million-series-b-funding-to-deliver-state-of-the-art-defense-technologies-at-speed-and-scale-302452380.html",
+    "source_date": "2025-05-12",
+    "source_type": "Press release (PR Newswire)",
+    "sic_direct_amount_usd": null,
+    "sic_direct_note": "Not disclosed in source; SIC is an LP in the named fund(s), round total is not SIC direct amount."
+  },
+  {
+    "startup": "HavocAI",
+    "hq": "Providence, RI",
+    "nm_presence": "None stated in source",
+    "is_new_mexico": false,
+    "sector": "Maritime autonomy",
+    "round_date": "2025-10-10",
+    "round_type": "New capital (type not labelled)",
+    "round_amount_usd": 85000000,
+    "lead_investors": [],
+    "other_investors": [
+      "B Capital",
+      "In-Q-Tel",
+      "Lockheed Martin",
+      "Hanwha",
+      "Taiwania",
+      "Vanderbilt University",
+      "Up Partners",
+      "Island Green Capital",
+      "Zero Infinity Partners",
+      "Scout Ventures",
+      "Outlander Ventures"
+    ],
+    "sic_backed_funds": [
+      "Scout Ventures",
+      "Outlander Ventures",
+      "UP.Partners"
+    ],
+    "press_release_url": "https://www.prnewswire.com/news-releases/havocai-adds-85m-in-new-capital-to-scale-proven-autonomy-capabilities-302580282.html",
+    "source_date": "2025-10-10",
+    "source_type": "Press release (PR Newswire)",
+    "sic_direct_amount_usd": null,
+    "sic_direct_note": "Not disclosed in source; SIC is an LP in the named fund(s), round total is not SIC direct amount."
+  },
+  {
+    "startup": "Daisy Genomics",
+    "hq": "Albuquerque, NM",
+    "nm_presence": "Albuquerque dateline",
+    "is_new_mexico": true,
+    "sector": "Precision genomics",
+    "round_date": "2025-12-17",
+    "round_type": "Seed",
+    "round_amount_usd": 2500000,
+    "lead_investors": [],
+    "other_investors": [
+      "Cottonwood Technology Fund",
+      "Tramway Venture Partners",
+      "Waves Capital Partners"
+    ],
+    "sic_backed_funds": [
+      "Tramway Venture Partners"
+    ],
+    "press_release_url": "https://www.einpresswire.com/article-print/876200889/daisy-genomics-secures-2-5m-to-advance-optical-platform-for-precision-medicine",
+    "source_date": "2025-12-17",
+    "source_type": "Press release (EIN Presswire)",
+    "sic_direct_amount_usd": null,
+    "sic_direct_note": "Not disclosed in source; SIC is an LP in the named fund(s), round total is not SIC direct amount."
+  },
+  {
+    "startup": "Perseus Materials",
+    "hq": "Knoxville, TN (coverage also mentions Albuquerque; conflicting)",
+    "nm_presence": "Incubated by Roadrunner Venture Studios, Albuquerque; backed early by Roadrunner Fund",
+    "is_new_mexico": false,
+    "sector": "Large-scale composite manufacturing",
+    "round_date": "2026-02-10",
+    "round_type": "Strategic investment (amount undisclosed)",
+    "round_amount_usd": null,
+    "lead_investors": [
+      "Lockheed Martin Ventures"
+    ],
+    "other_investors": [],
+    "sic_backed_funds": [
+      "Roadrunner Fund (early investor, not named as participant in this strategic round)"
+    ],
+    "press_release_url": "https://www.defensedaily.com/lockheed-martin-invests-in-developer-of-manufacturing-system-for-large-composite-parts/business-financial/",
+    "source_date": "2026-02-10",
+    "source_type": "News report of press release",
+    "sic_direct_amount_usd": null,
+    "sic_direct_note": "Not disclosed in source; SIC is an LP in the named fund(s), round total is not SIC direct amount."
+  },
+  {
+    "startup": "Apaluma",
+    "hq": "Albuquerque, NM",
+    "nm_presence": "Albuquerque company; New Mexico Environment Department deployment reported",
+    "is_new_mexico": true,
+    "sector": "Government regulatory data platform",
+    "round_date": null,
+    "round_type": "Seed (July 2026; exact day conflicts across sources, 16-21 July)",
+    "round_amount_usd": 5550000,
+    "lead_investors": [
+      "Crosslink Capital",
+      "Kickstart"
+    ],
+    "other_investors": [
+      "Haven Ventures (co-lead)",
+      "Overwater Ventures (co-lead)",
+      "Orange DAO",
+      "NM Vintage Fund"
+    ],
+    "sic_backed_funds": [
+      "Crosslink Capital"
+    ],
+    "press_release_url": "https://www.crosslinkcapital.com/news/tag/apaluma/",
+    "source_date": null,
+    "source_type": "Fund page quoting PR Newswire release",
+    "sic_direct_amount_usd": null,
+    "sic_direct_note": "Not disclosed in source; SIC is an LP in the named fund(s), round total is not SIC direct amount."
+  },
+  {
+    "startup": "K2 Space",
+    "hq": "Torrance, CA",
+    "nm_presence": "None stated in source",
+    "is_new_mexico": false,
+    "sector": "Satellites",
+    "round_date": "2026-07-30",
+    "round_type": "Series D",
+    "round_amount_usd": 500000000,
+    "lead_investors": [
+      "Kleiner Perkins",
+      "ICONIQ"
+    ],
+    "other_investors": [
+      "CapitalG",
+      "Lightspeed",
+      "Altimeter",
+      "Spark Capital",
+      "Sands Capital",
+      "ARK Invest",
+      "T. Rowe Price Associates, Inc."
+    ],
+    "sic_backed_funds": [
+      "Lightspeed Venture Partners"
+    ],
+    "press_release_url": "https://www.wcia.com/business/press-releases/cision/20260730LA15791/k2-space-raises-500m-series-d-at-6-8b-valuation-to-scale-large-high-power-satellites/",
+    "source_date": "2026-07-30",
+    "source_type": "Press release republication (PR Newswire)",
+    "sic_direct_amount_usd": null,
+    "sic_direct_note": "Not disclosed in source; SIC is an LP in the named fund(s), round total is not SIC direct amount."
+  },
+  {
+    "startup": "Castelion",
+    "hq": "Torrance, CA",
+    "nm_presence": "Project Ranger, Sandoval County, NM; mixing propellant in New Mexico per release",
+    "is_new_mexico": false,
+    "sector": "Hypersonic defense",
+    "round_date": "2026-08-19",
+    "round_type": "Series C ($800M equity + $250M revolving credit; headline $1B)",
+    "round_amount_usd": 1000000000,
+    "lead_investors": [
+      "JPMorganChase Strategic Investment Group",
+      "Andreessen Horowitz",
+      "Carlyle"
+    ],
+    "other_investors": [
+      "Lightspeed Venture Partners",
+      "Lavrock Ventures",
+      "Altimeter",
+      "General Catalyst",
+      "Interlagos",
+      "T. Rowe Price Associates, Inc."
+    ],
+    "sic_backed_funds": [
+      "Lightspeed Venture Partners"
+    ],
+    "press_release_url": "https://www.castelion.com/news/series-c/",
+    "source_date": "2026-08-19",
+    "source_type": "Company press release",
+    "sic_direct_amount_usd": null,
+    "sic_direct_note": "Not disclosed in source; SIC is an LP in the named fund(s), round total is not SIC direct amount."
+  }
+]
